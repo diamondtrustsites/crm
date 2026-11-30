@@ -9,40 +9,53 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true;
     }
     function isTeam() { return isAdmin() || isMember(); }
-
+    function me() { return request.auth.uid; }
     match /users/{uid} {
-      allow read: if isTeam() || (signedIn() && request.auth.uid == uid);
-      // Selbst-Registrierung: nur als "pending", ohne Rechte
+      allow read: if isTeam() || (signedIn() && me() == uid);
       allow create: if isAdmin()
-        || (signedIn() && request.auth.uid == uid
+        || (signedIn() && me() == uid
             && request.resource.data.role == 'member'
             && request.resource.data.active == false
             && request.resource.data.status == 'pending'
-            && !request.resource.data.keys().hasAny(['pct', 'contract']));
+            && request.resource.data.email == request.auth.token.email
+            && request.resource.data.keys().hasOnly(['name', 'email', 'phone', 'city', 'experience', 'referrerName', 'recruitedBy', 'role', 'active', 'status', 'joinedAt']));
       allow delete: if isAdmin();
       allow update: if isAdmin()
-        || (isMember() && request.auth.uid == uid
+        || (isMember() && me() == uid
             && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'active', 'status', 'email', 'pct', 'recruitedBy', 'contract']));
     }
     match /private/{uid} {
-      allow read, write: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow read, write: if isAdmin() || (signedIn() && me() == uid);
+    }
+    match /staffNotes/{uid} {
+      allow read, write: if isAdmin();
     }
     match /settings/{id} {
       allow read: if signedIn();
       allow write: if isAdmin();
     }
-    match /staffNotes/{uid} {
-      allow read, write: if isAdmin();
-    }
     match /payouts/{id} {
       allow read: if isTeam();
       allow write: if isAdmin();
     }
-    match /clients/{id} { allow read, write: if isTeam(); }
+    match /clients/{id} {
+      allow read: if isTeam();
+      allow create: if isAdmin() || (isMember() && request.resource.data.get('foundBy', '') == me());
+      allow update: if isAdmin()
+        || (isMember()
+            && (resource.data.get('foundBy', '') == me() || resource.data.get('createdBy', '') == me())
+            && request.resource.data.get('foundBy', '') == resource.data.get('foundBy', ''));
+      allow delete: if isAdmin();
+    }
     match /projects/{id} {
       allow read: if isTeam();
       allow write: if isAdmin();
     }
-    match /appointments/{id} { allow read, write: if isTeam(); }
+    match /appointments/{id} {
+      allow read: if isTeam();
+      allow create: if isAdmin() || (isMember() && request.resource.data.get('createdBy', '') == me());
+      allow update, delete: if isAdmin()
+        || (isMember() && (resource.data.get('createdBy', '') == me() || resource.data.get('who', '') == me()));
+    }
   }
 }
