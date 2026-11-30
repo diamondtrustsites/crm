@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0F2133">
+<meta name="theme-color" content="#0B1A2B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DTS Team">
 <meta name="robots" content="noindex,nofollow">
 <title>Diamond Trust Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
   --bg:#F2F5F7; --surface:#FFFFFF; --sunk:#EAEFF2; --fg:#0F2133; --muted:#5E6E7B; --line:#DDE4E9;
@@ -177,6 +177,101 @@ nav.tabs button.plus svg{width:28px;height:28px}
 .pw button{position:absolute;inset-block:0;inset-inline-end:4px;border:0;background:none;color:var(--accent);font:600 13px var(--f);cursor:pointer;padding:0 8px}
 @media (min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}.stats{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .2s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}.intro .in{animation:fd .25s ease-out}@keyframes fd{from{opacity:0;transform:translateY(8px)}}}
+
+/* ===== Premium-Look (v2) ===== */
+:root{--bg:#F4F6F8;--navy:#0B1A2B;--navy2:#13304A;--accent:#0E9F9A;--accent-soft:#DDF4F2;--gold:#C9A45C;--gold-soft:#F6EEDC;
+  --f:"Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;--r:18px;
+  --sh:0 1px 2px rgb(11 26 43/.05),0 8px 24px -8px rgb(11 26 43/.12)}
+body{letter-spacing:-.005em}
+h1{font-size:25px;letter-spacing:-.02em}
+header.top{background:rgb(11 26 43/.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 rgb(255 255 255/.06)}
+.card{border:1px solid rgb(11 26 43/.05)}
+.hero{background:radial-gradient(120% 140% at 100% 0%,#14706E 0%,transparent 55%),linear-gradient(140deg,#0B1A2B 0%,#13304A 70%);position:relative;overflow:hidden;border-radius:24px;padding:22px}
+.hero::after{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgb(201 164 92/.35),transparent 70%);pointer-events:none}
+.hero .big{font-size:38px;letter-spacing:-.03em}
+.stat{border:1px solid rgb(11 26 43/.05)}
+.stat b{letter-spacing:-.02em}
+.tile{border:1px solid rgb(11 26 43/.05);transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,#0E9F9A,#0B7F7B);border-color:transparent;box-shadow:0 6px 16px -6px rgb(14 159 154/.6)}
+.btn.gold{background:linear-gradient(135deg,#D8B56E,#B8913F);color:#1B1406;border-color:transparent;box-shadow:0 6px 16px -6px rgb(184 145 63/.7)}
+nav.tabs{background:rgb(255 255 255/.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav.tabs button.plus span.c{background:linear-gradient(135deg,#0E9F9A,#0B7F7B);border-radius:20px}
+.pill.p-gold{background:var(--gold-soft);color:#8A6A24}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi-row div{background:var(--sunk);border-radius:14px;padding:10px}
+.kpi-row span{display:block;font-size:12px;color:var(--muted)}
+.kpi-row b{font-size:17px}
+.preview-bar{position:sticky;top:56px;z-index:4;background:linear-gradient(135deg,#D8B56E,#B8913F);color:#1B1406;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;box-shadow:var(--sh)}
+.preview-bar button{margin-inline-start:auto;border:0;background:#1B1406;color:#fff;font:600 13px var(--f);border-radius:10px;padding:8px 12px;cursor:pointer}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ref{border-radius:16px;padding:14px;color:#fff;display:flex;flex-direction:column;gap:4px;min-height:118px;text-decoration:none;position:relative;overflow:hidden}
+.ref b{font-size:15px;line-height:1.25}
+.ref small{opacity:.8;font-size:12.5px;line-height:1.35}
+.ref .n{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.ref .tag{position:absolute;top:10px;inset-inline-end:10px;font-size:10.5px;font-weight:700;background:rgb(255 255 255/.18);border-radius:99px;padding:2px 8px}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.demo{border-radius:16px;overflow:hidden;text-decoration:none;color:var(--fg);background:var(--surface);box-shadow:var(--sh);display:flex;flex-direction:column}
+.demo .th{height:92px;display:grid;place-items:center;font-size:38px}
+.demo div.x{padding:10px 12px}
+.demo div.x b{display:block;font-size:14px}
+.demo div.x small{color:var(--muted);font-size:12px}
+.pres-open{background:radial-gradient(120% 140% at 0% 0%,#1C5E77 0%,transparent 55%),linear-gradient(140deg,#0B1A2B,#13304A);color:#fff;border:0;border-radius:22px;padding:18px;display:flex;align-items:center;gap:14px;text-align:start;cursor:pointer;font:inherit;box-shadow:var(--sh)}
+.pres-open .ic{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#D8B56E,#B8913F);display:grid;place-items:center;font-size:26px;flex:none}
+.pres-open b{font-size:17px;display:block}
+.pres-open small{opacity:.75;font-size:13px}
+/* Präsentation */
+.pres{position:fixed;inset:0;z-index:35;background:#081420;color:#fff;display:flex;flex-direction:column;font-family:var(--f);overflow:hidden}
+.pres .top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px}
+.pres .prog{flex:1;display:flex;gap:4px}
+.pres .prog i{flex:1;height:3px;border-radius:9px;background:rgb(255 255 255/.18);overflow:hidden}
+.pres .prog i.on{background:linear-gradient(90deg,#3FD6CF,#D8B56E)}
+.pres .x{border:0;background:rgb(255 255 255/.12);color:#fff;width:36px;height:36px;border-radius:12px;font-size:18px;cursor:pointer;flex:none}
+.pres .stage{flex:1;overflow-y:auto;padding:6px 20px 20px;display:flex;flex-direction:column}
+.pres .slide{max-width:620px;width:100%;margin:auto;display:flex;flex-direction:column;gap:14px}
+.pres .slide>*{animation:pin .5s cubic-bezier(.2,.8,.2,1) both}
+.pres .slide>*:nth-child(2){animation-delay:.06s}.pres .slide>*:nth-child(3){animation-delay:.12s}.pres .slide>*:nth-child(4){animation-delay:.18s}.pres .slide>*:nth-child(5){animation-delay:.24s}.pres .slide>*:nth-child(6){animation-delay:.3s}.pres .slide>*:nth-child(n+7){animation-delay:.36s}
+@keyframes pin{from{opacity:0;transform:translateY(14px)}}
+.pres .eb{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#3FD6CF;font-weight:700}
+.pres h2{font-size:30px;line-height:1.12;letter-spacing:-.03em;margin:0}
+.pres h2 em{font-style:normal;background:linear-gradient(90deg,#3FD6CF,#D8B56E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pres p.lead{font-size:16.5px;color:rgb(255 255 255/.75);line-height:1.5}
+.pres .emoji{font-size:64px;line-height:1}
+.pres .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pres .g1{display:grid;grid-template-columns:1fr;gap:10px}
+.pres .bx{background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.09);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.pres .bx b{font-size:15.5px}
+.pres .bx span{font-size:13.5px;color:rgb(255 255 255/.68);line-height:1.4}
+.pres .bx .i{font-size:26px}
+.pres .bx.hot{background:linear-gradient(160deg,rgb(63 214 207/.18),rgb(216 181 110/.12));border-color:rgb(216 181 110/.5)}
+.pres .price{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.pres .price small{font-size:13px;font-weight:500;color:rgb(255 255 255/.6);letter-spacing:0}
+.pres .badge2{align-self:flex-start;font-size:11px;font-weight:700;background:#D8B56E;color:#1B1406;border-radius:99px;padding:3px 9px}
+.pres ul.ck{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:rgb(255 255 255/.8)}
+.pres ul.ck li::before{content:"✓ ";color:#3FD6CF;font-weight:700}
+.pres .big-n{font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1;background:linear-gradient(90deg,#fff,#D8B56E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pres .tip{background:rgb(216 181 110/.12);border:1px dashed rgb(216 181 110/.55);border-radius:14px;padding:10px 12px;font-size:13.5px;color:#F2DDB0}
+.pres .bot{display:flex;gap:8px;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));align-items:center}
+.pres .bot button{border:0;font:700 15px var(--f);border-radius:14px;min-height:50px;cursor:pointer}
+.pres .bot .nx{flex:1;background:linear-gradient(135deg,#3FD6CF,#0E9F9A);color:#04201F}
+.pres .bot .pv{width:56px;background:rgb(255 255 255/.1);color:#fff}
+.pres .bot .tp{width:56px;background:rgb(216 181 110/.18);color:#F2DDB0}
+.pres .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pres .shots div{aspect-ratio:9/16;border-radius:14px;background-size:cover;background-position:center;background-color:rgb(255 255 255/.06);display:grid;place-items:center;font-size:28px;position:relative;overflow:hidden}
+.pres .shots div::after{content:"▶";position:absolute;inset:auto auto 8px 8px;font-size:12px;background:rgb(0 0 0/.5);border-radius:99px;width:24px;height:24px;display:grid;place-items:center}
+.pres a.cta{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;border-radius:14px;min-height:52px;background:#1FA855;color:#fff}
+.pres a.cta.alt{background:rgb(255 255 255/.1)}
+.pres .calc label{display:flex;justify-content:space-between;font-size:14px;color:rgb(255 255 255/.8)}
+.pres .calc input[type=range]{padding:0;min-height:28px;background:none;border:0;accent-color:#3FD6CF}
+.pres .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pres .vs .bad{background:rgb(240 80 80/.12);border-color:rgb(240 80 80/.35)}
+.pres a.cta svg{width:22px;height:22px;flex:none}
+.pres .bx span b{white-space:nowrap;color:#fff}
+.pres .demo{background:rgb(255 255 255/.07);box-shadow:none;color:#fff}
+.pres .demo div.x b{color:#fff;white-space:normal;font-size:13.5px}.pres .demo div.x small{display:block}.pres .demo div.x small{color:rgb(255 255 255/.6)}
+.pres .bx>span.i{font-size:26px;line-height:1}
+@media (min-width:640px){.pres h2{font-size:38px}.refs{grid-template-columns:repeat(3,1fr)}.demo-grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -258,7 +353,7 @@ salesBy:"Umsatz",provision:"Provision",expected:"Erwartet, wenn Kunden den Rest 
 recruits:"Geworbene Mitarbeiter",bonusDone:"Fällig",bonusWait:"Wartet auf ersten Kunden",outsiders:"Personen außerhalb der App",payOut:"Provision auszahlen",payoutsLog:"Auszahlungen",myProjects:"Seine Kunden & Provision",
 joined:"Angemeldet",city:"Stadt / Stadtteil",experience:"Erfahrung im Verkauf",ex_none:"Keine",ex_some:"Etwas",ex_yes:"Ja, viel",referrer:"Wer hat dich empfohlen?",iban:"IBAN (für deine Provision)",privTitle:"Privat (sehen nur du und Ahmed)",
 myProfile:"Mein Profil",introAgain:"Einleitung nochmal ansehen",settings:"Einstellungen",language:"Sprache",logout:"Abmelden",owner:"Inhaber",member:"Mitarbeiter",
-settingsTxt:"Das sehen alle Mitarbeiter in „Verkaufen“.",setEx:"Beispiele (eine Zeile pro Beispiel: Titel | Link)",setPitch:"Was du sagst (ein Punkt pro Zeile)",setPrices:"Preise",setPhone:"Deine WhatsApp-Nummer für Mitarbeiter",
+settingsTxt:"Das sehen alle Mitarbeiter in „Verkaufen“.",setEx:"Beispiele (eine Zeile pro Beispiel: Titel | Link)",setPitch:"Was du sagst (ein Punkt pro Zeile)",setPrices:"Zusätzlicher Hinweis zu den Preisen (optional)",setPhone:"Deine WhatsApp-Nummer für Mitarbeiter",
 login:"Anmelden",loginSub:"Mit deiner E-Mail und deinem Passwort.",password:"Passwort",loginBtn:"Anmelden",forgot:"Passwort vergessen?",resetSent:"Wir haben dir eine E-Mail zum Zurücksetzen geschickt.",needEmail:"Bitte zuerst deine E-Mail eingeben.",badLogin:"E-Mail oder Passwort falsch.",
 newHere:"Neu im Team?",createAcc:"Konto erstellen",haveAcc:"Schon ein Konto?",
 signupT:"Willkommen im Team!",signupSub:"Leg dein Konto in 1 Minute an. Danach schaltet Ahmed dich frei.",fullName:"Vor- und Nachname",pwHint:"Mindestens 6 Zeichen",show:"Zeigen",hide:"Verbergen",
@@ -267,6 +362,15 @@ pendingT:"Danke, {n}!",pendingTxt:"Dein Konto ist angelegt. Ahmed prüft es und 
 inactive:"Dein Konto ist gesperrt oder noch nicht freigeschaltet. Bitte Ahmed fragen.",
 ownerSetup:"Erster Start: Trag deinen Namen ein, um als Inhaber zu starten.",yourName:"Dein Name",joinBtn:"Starten",
 chooseAdd:"Was möchtest du anlegen?",
+pres:"Präsentation für Kunden",presS:"Einfach durchwischen – mit Tipps für dich",refsT:"Unsere Kunden",refsS:"Zeig dem Kunden, für wen wir schon arbeiten",demosT:"Beispiel-Websites",demosS:"Fertige Muster für jede Branche",videosIg:"Unsere Videos auf Instagram",
+profit:"Davon Gewinn (€)",profitHint:"Leer lassen = der ganze Betrag zählt für die Provision.",commPrev:"Provision für {n}: {p} % von {b} = {c}",profitL:"Gewinn",editPayment:"Zahlung bearbeiten",profitMonth:"Gewinn diesen Monat",commFromProfit:"Provision wird vom Gewinn berechnet",
+viewAs:"Als {n} ansehen",previewOn:"Vorschau: So sieht {n} die App",previewExit:"Beenden",previewNoWrite:"Nur Vorschau – hier wird nichts gespeichert.",
+contract:"Vertrag",c_provision:"Nur Provision (frei)",c_minijob:"Minijob",c_teilzeit:"Teilzeit",c_vollzeit:"Vollzeit",c_fest:"Festgehalt + Provision",
+salary:"Gehalt pro Monat (€)",hours:"Stunden pro Woche",startDate:"Beginn",withComm:"Bekommt zusätzlich Provision",noComm:"Keine Provision",
+paySalary:"Gehalt auszahlen",salaryMonth:"Gehalt diesen Monat",salaryPaid:"Bezahlt",salaryOpen:"Offen",myContract:"Dein Vertrag",perMonth:"pro Monat",perWeek:"Std./Woche",
+minijobWarn:"Achtung Minijob: Gehalt + Provision diesen Monat = {s}. Die Grenze ist 603 € pro Monat.",
+topSellers:"Bestenliste diesen Monat",topEmpty:"Noch keine Verkäufe diesen Monat. Du kannst der Erste sein 🏆",sold:"verkauft",
+filterContract:"Vertrag",allTypes:"Alle",
 introNext:"Weiter",introBack:"Zurück",introSkip:"Überspringen",introDone:"Los geht's 🚀",introStep:"Schritt {a} von {b}"
 },
 ar:{
@@ -324,7 +428,7 @@ salesBy:"مبيعات",provision:"العمولة",expected:"متوقع لما ا
 recruits:"شغيلة جابهم",bonusDone:"مستحقة",bonusWait:"بانتظار أول زبون",outsiders:"أشخاص من برا التطبيق",payOut:"صرف عمولة",payoutsLog:"سجل الصرف",myProjects:"زبائنه وعمولته",
 joined:"سجّل",city:"المدينة / المنطقة",experience:"خبرة بالبيع",ex_none:"ما في",ex_some:"شوي",ex_yes:"أي، كتير",referrer:"مين دلّك علينا؟",iban:"IBAN (لتحويل عمولتك)",privTitle:"خاص (بتشوفه إنت وأحمد بس)",
 myProfile:"ملفي",introAgain:"شوف الشرح مرة تانية",settings:"الإعدادات",language:"اللغة",logout:"تسجيل الخروج",owner:"صاحب الشغل",member:"شغيل",
-settingsTxt:"هاد بيشوفه كل الشغيلة بقسم «البيع».",setEx:"الأمثلة (كل مثال بسطر: العنوان | الرابط)",setPitch:"شو بتحكي (كل نقطة بسطر)",setPrices:"الأسعار",setPhone:"رقم واتسابك للشغيلة",
+settingsTxt:"هاد بيشوفه كل الشغيلة بقسم «البيع».",setEx:"الأمثلة (كل مثال بسطر: العنوان | الرابط)",setPitch:"شو بتحكي (كل نقطة بسطر)",setPrices:"ملاحظة إضافية عن الأسعار (اختياري)",setPhone:"رقم واتسابك للشغيلة",
 login:"تسجيل الدخول",loginSub:"بإيميلك وكلمة السر تبعك.",password:"كلمة السر",loginBtn:"دخول",forgot:"نسيت كلمة السر؟",resetSent:"بعتنالك إيميل لتغيير كلمة السر.",needEmail:"اكتب إيميلك أول.",badLogin:"الإيميل أو كلمة السر غلط.",
 newHere:"جديد بالفريق؟",createAcc:"اعمل حساب",haveAcc:"عندك حساب؟",
 signupT:"أهلاً فيك بالفريق!",signupSub:"اعمل حسابك بدقيقة. بعدين أحمد بيفعّلك.",fullName:"الاسم الكامل",pwHint:"6 أحرف على الأقل",show:"إظهار",hide:"إخفاء",
@@ -333,6 +437,15 @@ pendingT:"شكراً {n}!",pendingTxt:"انعمل حسابك. أحمد رح يش
 inactive:"حسابك موقّف أو لسا مو مفعّل. احكي مع أحمد.",
 ownerSetup:"أول مرة: اكتب اسمك لتبلش كصاحب الشغل.",yourName:"اسمك",joinBtn:"يلا",
 chooseAdd:"شو بدك تضيف؟",
+pres:"العرض للزبون",presS:"بس اسحب – ومعه نصايح إلك",refsT:"زبائننا",refsS:"فرجي الزبون لمين عم نشتغل",demosT:"مواقع أمثلة",demosS:"نماذج جاهزة لكل نوع شغل",videosIg:"فيديوهاتنا عالإنستغرام",
+profit:"قديش منهم ربح (€)",profitHint:"إذا تركته فاضي = كل المبلغ بينحسب للعمولة.",commPrev:"عمولة {n}: {p} % من {b} = {c}",profitL:"الربح",editPayment:"تعديل الدفعة",profitMonth:"ربح هالشهر",commFromProfit:"العمولة بتنحسب من الربح",
+viewAs:"شوف كأنك {n}",previewOn:"معاينة: هيك بيشوف {n} التطبيق",previewExit:"إنهاء",previewNoWrite:"معاينة بس – هون ما في شي بينحفظ.",
+contract:"العقد",c_provision:"عمولة بس (حر)",c_minijob:"Minijob",c_teilzeit:"Teilzeit (دوام جزئي)",c_vollzeit:"Vollzeit (دوام كامل)",c_fest:"راتب ثابت + عمولة",
+salary:"الراتب بالشهر (€)",hours:"ساعات بالأسبوع",startDate:"بلش من",withComm:"بياخد كمان عمولة",noComm:"بلا عمولة",
+paySalary:"صرف الراتب",salaryMonth:"راتب هالشهر",salaryPaid:"انصرف",salaryOpen:"باقي",myContract:"عقدك",perMonth:"بالشهر",perWeek:"ساعة/أسبوع",
+minijobWarn:"انتبه Minijob: الراتب + العمولة هالشهر = {s}. الحد 603 € بالشهر.",
+topSellers:"الأوائل هالشهر",topEmpty:"لسا ما في مبيعات هالشهر. كون إنت الأول 🏆",sold:"بيعات",
+filterContract:"العقد",allTypes:"الكل",
 introNext:"التالي",introBack:"رجوع",introSkip:"تخطّي",introDone:"يلا نبلش 🚀",introStep:"خطوة {a} من {b}"
 }};
 
@@ -342,16 +455,16 @@ de:[
  {ic:"🔍",t:"Vor jedem Besuch: Laden prüfen",b:["Tippe auf <span class='mock light'>Laden prüfen</span> und schreib den Namen des Ladens.","<b>Grün</b> heißt: Noch niemand war dort, du kannst hingehen.","Steht dort ein Name, kümmert sich schon ein Kollege darum. So gibt es keinen Streit."]},
  {ic:"＋",t:"Kunden eintragen",b:["Nach dem Besuch tippst du unten auf den großen <span class='mock'>＋</span> Knopf.","Name des Ladens, Telefon und was sie interessiert. Mehr braucht es nicht.","Der Kunde wird dir zugeordnet. Nur wer einen Kunden eingetragen hat, bekommt dafür Provision."]},
  {ic:"📈",t:"Status und Erinnerung",b:["Öffne deinen Kunden unter <b>Kunden</b> und tippe auf den Status: <span class='pill s-new'>Neu</span> <span class='pill s-interested'>Interessiert</span> <span class='pill s-offer'>Angebot</span> <span class='pill s-won'>Verkauft</span>","Setz eine <b>Erinnerung</b> (z. B. in 3 Tagen). Der Kunde erscheint dann auf <b>Start</b> unter „Heute zu tun“.","Schreib nach jedem Gespräch kurz eine Notiz in den Verlauf."]},
- {ic:"📱",t:"Zeigen und überzeugen",b:["Unter <span class='mock light'>Verkaufen</span> findest du Beispiele zum Zeigen, die Preise, was du sagen kannst und Antworten, wenn der Kunde zögert.","Im Kunden gibt es den Knopf <span class='mock' style='background:#1FA855'>Beispiele schicken</span>: Er schickt dem Kunden alles per WhatsApp."]},
- {ic:"💶",t:"Dein Verdienst",b:["Du bekommst <b>bis zu 30 % Provision</b> von dem, was dein Kunde bezahlt.","Ahmed trägt die Zahlungen ein. Auf <b>Start</b> siehst du sofort: Verdient, Ausgezahlt und was du noch bekommst.","Bring neue Leute ins Team (Menü ☰ → Einladungslink): <b>100 € Prämie</b>, sobald sie ihren ersten zahlenden Kunden bringen.","Trag im Profil deine IBAN ein, damit Ahmed dir die Provision überweisen kann."]}
+ {ic:"📱",t:"Zeigen und überzeugen",b:["Tippe auf <span class='mock' style='background:#B8913F'>🎬 Präsentation</span>: Damit zeigst du dem Kunden alles Schritt für Schritt. Die 💡-Tipps darunter sind nur für dich.","Unter <span class='mock light'>Verkaufen</span> findest du Beispiele zum Zeigen, die Preise, was du sagen kannst und Antworten, wenn der Kunde zögert.","Im Kunden gibt es den Knopf <span class='mock' style='background:#1FA855'>Beispiele schicken</span>: Er schickt dem Kunden alles per WhatsApp."]},
+ {ic:"💶",t:"Dein Verdienst",b:["Du bekommst <b>bis zu 30 % Provision</b> vom Gewinn jedes Kunden, den du bringst.","Ahmed trägt die Zahlungen ein. Auf <b>Start</b> siehst du sofort: Verdient, Ausgezahlt und was du noch bekommst.","Bring neue Leute ins Team (Menü ☰ → Einladungslink): <b>100 € Prämie</b>, sobald sie ihren ersten zahlenden Kunden bringen.","Trag im Profil deine IBAN ein, damit Ahmed dir die Provision überweisen kann."]}
 ],
 ar:[
  {ic:"💎",t:"أهلاً فيك بـ Diamond Trust Sites",b:["نحنا منعمل للمطاعم والمحلات بهامبورغ: مواقع، طلب أونلاين، كاشير، شاشة مطبخ ومنيو 3D.","<b>شغلتك:</b> تلاقي زبائن. نحنا منبني كلشي، وما بتحتاج تعرف شي بالتقنية.","هالشرح القصير بيوريك بـ 6 خطوات كيف بيشتغل التطبيق."]},
  {ic:"🔍",t:"قبل كل زيارة: افحص المحل",b:["اضغط <span class='mock light'>افحص المحل</span> واكتب اسم المحل.","<b>أخضر</b> يعني: ما حدا راح لهون، فيك تروح.","إذا طلع اسم حدا، يعني في زميل عم يتابع معه. هيك ما بيصير مشاكل."]},
  {ic:"＋",t:"سجّل الزبون",b:["بعد الزيارة اضغط على زر <span class='mock'>＋</span> الكبير تحت.","اسم المحل، الرقم، وشو مهتم فيه. بس هيك.","الزبون بينسجّل باسمك. اللي بيسجّل الزبون هو اللي بياخد العمولة."]},
  {ic:"📈",t:"الحالة والتذكير",b:["افتح زبونك من <b>الزبائن</b> واضغط على الحالة: <span class='pill s-new'>جديد</span> <span class='pill s-interested'>مهتم</span> <span class='pill s-offer'>عرض سعر</span> <span class='pill s-won'>انباعله</span>","حط <b>تذكير</b> (مثلاً بعد 3 أيام)، وبيطلعلك الزبون بـ <b>الرئيسية</b> تحت «شغل اليوم».","بعد كل حكي معه اكتب ملاحظة قصيرة بالسجل."]},
- {ic:"📱",t:"فرجي وأقنع",b:["بقسم <span class='mock light'>البيع</span> في أمثلة تفرجيها، الأسعار، شو بتحكي، وأجوبة إذا الزبون تردد.","جوا الزبون في زر <span class='mock' style='background:#1FA855'>ابعت أمثلة</span>: بيبعتله كلشي عالواتساب."]},
- {ic:"💶",t:"ربحك",b:["بتاخد <b>لحد 30 % عمولة</b> من اللي بيدفعه زبونك.","أحمد بيسجّل الدفعات، وبـ <b>الرئيسية</b> بتشوف دغري: قديش ربحت، قديش انصرفلك، وقديش باقيلك.","جيب ناس للفريق (القائمة ☰ ← رابط الدعوة): <b>100 € مكافأة</b> لما يجيبوا أول زبون دافع.","حط الـ IBAN تبعك بملفك، مشان أحمد يحولك العمولة."]}
+ {ic:"📱",t:"فرجي وأقنع",b:["اضغط <span class='mock' style='background:#B8913F'>🎬 العرض للزبون</span>: فيه بتفرجي الزبون كلشي خطوة خطوة. نصايح 💡 تحت كل صفحة إلك إنت بس.","بقسم <span class='mock light'>البيع</span> في أمثلة تفرجيها، الأسعار، شو بتحكي، وأجوبة إذا الزبون تردد.","جوا الزبون في زر <span class='mock' style='background:#1FA855'>ابعت أمثلة</span>: بيبعتله كلشي عالواتساب."]},
+ {ic:"💶",t:"ربحك",b:["بتاخد <b>لحد 30 % عمولة</b> من ربح كل زبون بتجيبه.","أحمد بيسجّل الدفعات، وبـ <b>الرئيسية</b> بتشوف دغري: قديش ربحت، قديش انصرفلك، وقديش باقيلك.","جيب ناس للفريق (القائمة ☰ ← رابط الدعوة): <b>100 € مكافأة</b> لما يجيبوا أول زبون دافع.","حط الـ IBAN تبعك بملفك، مشان أحمد يحولك العمولة."]}
 ]};
 
 const STAGES=["new","interested","offer","won","lost"];
@@ -362,7 +475,7 @@ const SERVICES=["web","order","menu","pos","ar","booking","app","logo","hosting"
 const DEFAULT_SETTINGS={
  examples:[{t:"🍔 Restaurant-Website mit Bestellung & Reservierung",u:"https://burgerboss-hamburg.github.io"},{t:"📱 3D-Menü (AR) – mit dem Handy öffnen",u:"https://burgerboss-hamburg.github.io/ar.html"},{t:"💅 Nagelstudio mit Online-Terminbuchung",u:"https://nails-new-style.github.io/nails-new-style/"}],
  pitch:["Wir bauen Websites, Online-Bestellung, Tischreservierung, QR-Bestellung am Tisch, Kassensystem, Küchenbildschirm, 3D-Menü (AR) und Apps.","Kein Monatsabo: einmal zahlen, die Website gehört dem Kunden.","Keine Provision pro Bestellung wie bei Lieferando.","Kostenloser Support.","Alles aus einer Hand, persönlich hier in Hamburg."],
- prices:"Website ab 800 €\nKomplettpaket bis ca. 2.000 €\nEinmal zahlen, keine monatlichen Gebühren",
+ prices:"",
  ownerPhone:"+49 172 2987461"
 };
 const ICONS={
@@ -418,7 +531,10 @@ const memberName=id=>S.members[id]?.name||"—";
 const initials=s=>(String(s||"?").trim()[0]||"?").toUpperCase();
 const finderKey=f=>!f||f.kind==="none"?null:f.kind==="member"?"m:"+f.id:"o:"+(f.name||"").trim().toLowerCase();
 const finderLabel=f=>!f||f.kind==="none"?t("finderNone"):f.kind==="member"?memberName(f.id):(f.name||"—");
-const commOf=p=>finderKey(p.finder)?paidOf(p)*(+p.finder.pct||0)/100:0;
+const baseOf=x=>x&&x.profit!=null&&x.profit!==""?(+x.profit||0):(+x?.amount||0);
+const profitOf=p=>(p.payments||[]).reduce((a,x)=>a+baseOf(x),0);
+const ratioOf=p=>{const pd=paidOf(p);return pd>0?profitOf(p)/pd:1};
+const commOf=p=>finderKey(p.finder)?profitOf(p)*(+p.finder.pct||0)/100:0;
 const telNum=ph=>String(ph||"").replace(/[^\d+]/g,"");
 const waNum=ph=>{let d=telNum(ph);if(d.startsWith("+"))d=d.slice(1);else if(d.startsWith("00"))d=d.slice(2);else if(d.startsWith("0"))d="49"+d.slice(1);return d};
 const waLink=(ph,text)=>{const n=waNum(ph);return "https://wa.me/"+(n||"")+(text?"?text="+encodeURIComponent(text):"")};
@@ -438,7 +554,7 @@ const stagePill=s=>`<span class="pill s-${s}">${t("st_"+s)}</span>`;
 const pPill=s=>`<span class="pill st-${s}">${t("p_"+s)}</span>`;
 
 function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,2600)}
-async function write(fn,okMsg){try{await fn();if(okMsg)toast(okMsg);return true}catch(e){console.error(e);toast(/permission/i.test((e?.code||"")+" "+(e?.message||""))?t("noPerm"):t("err"));return false}}
+async function write(fn,okMsg){if(S.preview){toast(t("previewNoWrite"));return false}try{await fn();if(okMsg)toast(okMsg);return true}catch(e){console.error(e);toast(/permission/i.test((e?.code||"")+" "+(e?.message||""))?t("noPerm"):t("err"));return false}}
 async function copyText(s){try{await navigator.clipboard.writeText(s);toast(t("copied"))}catch(e){prompt("",s)}}
 
 /* =====================================================================
@@ -492,17 +608,32 @@ function renewals(){
   return out.sort((a,b)=>a.n-b.n);
 }
 const REF_BONUS=100;
+const CTYPES=["provision","minijob","teilzeit","vollzeit","fest"];
+const ctOf=m=>({type:"provision",comm:true,...((m&&m.contract)||{})});
+const ctPill=m=>{const c=ctOf(m);return c.type==="provision"?"":`<span class="pill p-gold">${t("c_"+c.type)}</span>`};
+function contractFields(m){const c=ctOf(m);const pct=m?.pct??30;
+  return `<div class="card flat" style="background:var(--sunk);border:0;gap:10px"><b class="small">📄 ${t("contract")}</b>
+   <div class="checks" id="ct-types">${CTYPES.map(x=>`<label><input type="radio" name="ctype" value="${x}" ${c.type===x?"checked":""}>${t("c_"+x)}</label>`).join("")}</div>
+   <div id="ct-pay" ${c.type==="provision"?"hidden":""}><div class="grid2"><label class="f">${t("salary")}<input name="csalary" type="number" min="0" step="1" dir="ltr" value="${esc(c.salary??"")}"></label><label class="f">${t("hours")}<input name="chours" type="number" min="0" step="0.5" dir="ltr" value="${esc(c.hours??"")}"></label></div>
+   <label class="row small" style="margin-top:8px;cursor:pointer;flex-wrap:nowrap"><input type="checkbox" name="ccomm" ${c.comm!==false?"checked":""} style="width:22px;height:22px;min-height:0;flex:none">${t("withComm")}</label>
+   <div class="tiny muted" id="ct-mini" style="margin-top:6px" ${c.type==="minijob"?"":"hidden"}>Minijob 2026: max. 603 € / ${t("perMonth")} (${S.lang==="ar"?"مع العمولة":"inkl. Provision"})</div></div>
+   <div class="grid2"><label class="f">${t("startDate")}<input name="cstart" type="date" value="${esc(c.start||"")}"></label><label class="f">${t("defaultPct")}<input id="f-epct" name="pct" type="number" min="0" max="100" step="1" dir="ltr" value="${esc(pct)}"></label></div></div>`}
+function bindContract(){const box=document.getElementById("ct-types");if(!box)return;box.onchange=()=>{const v=box.querySelector("input:checked")?.value;document.getElementById("ct-pay").hidden=v==="provision";document.getElementById("ct-mini").hidden=v!=="minijob"}}
+function readContract(d){const type=CTYPES.includes(d.ctype)?d.ctype:"provision";const comm=type==="provision"?true:d.ccomm==="on";
+  return {contract:{type,salary:type==="provision"?0:(+d.csalary||0),hours:type==="provision"?0:(+d.chours||0),start:d.cstart||"",comm},pct:comm?(+d.pct||0):0}}
 function monthPrefix(){const n=new Date();return n.getFullYear()+"-"+pad(n.getMonth()+1)}
 function workerStats(uid){
   const ps=S.projects.filter(p=>p.finder?.kind==="member"&&p.finder.id===uid);
-  const ym=monthPrefix();let sales=0,comm=0,monthComm=0;
-  for(const p of ps){const pct=(+p.finder.pct||0)/100;for(const x of p.payments||[]){const a=+x.amount||0;sales+=a;comm+=a*pct;if(String(x.date).startsWith(ym))monthComm+=a*pct}}
+  const ym=monthPrefix();let sales=0,comm=0,monthComm=0,monthSales=0;
+  for(const p of ps){const pct=(+p.finder.pct||0)/100;for(const x of p.payments||[]){const a=+x.amount||0,g=baseOf(x);sales+=a;comm+=g*pct;if(String(x.date).startsWith(ym)){monthComm+=g*pct;monthSales+=a}}}
   const recruits=Object.values(S.members).filter(m=>m.recruitedBy===uid&&m.status!=="rejected");
   const hasPaid=id=>S.projects.some(p=>p.finder?.kind==="member"&&p.finder.id===id&&paidOf(p)>0);
   const bonus=recruits.filter(r=>hasPaid(r.id)).length*REF_BONUS;
-  const out=S.payouts.filter(x=>x.key==="m:"+uid).reduce((a,x)=>a+(+x.amount||0),0);
-  return {uid,ps,sales,comm,monthComm,bonus,recruits,hasPaid,out,earned:comm+bonus,open:comm+bonus-out,
-    expected:ps.reduce((a,p)=>a+Math.max((+p.price||0)-paidOf(p),0)*(+p.finder.pct||0)/100,0)};
+  const out=S.payouts.filter(x=>x.key==="m:"+uid&&x.type!=="salary").reduce((a,x)=>a+(+x.amount||0),0);
+  const m=S.members[uid]||{};const ct=m.contract||{};const salary=["minijob","teilzeit","vollzeit","fest"].includes(ct.type)?(+ct.salary||0):0;
+  const salaryPaidM=S.payouts.filter(x=>x.key==="m:"+uid&&x.type==="salary"&&String(x.date).startsWith(ym)).reduce((a,x)=>a+(+x.amount||0),0);
+  return {uid,ps,sales,monthSales,comm,monthComm,bonus,recruits,hasPaid,out,earned:comm+bonus,open:comm+bonus-out,salary,salaryPaidM,salaryOpenM:Math.max(0,salary-salaryPaidM),
+    expected:ps.reduce((a,p)=>a+Math.max((+p.price||0)-paidOf(p),0)*ratioOf(p)*(+p.finder.pct||0)/100,0)};
 }
 function todoList(clients){
   const td=todayIso();
@@ -520,8 +651,9 @@ function vHome(){
   const me=S.members[S.uid]||S.me||{};
   const first=String(me.name||"").split(" ")[0];
   if(S.owner){
-    const ym=monthPrefix();let month=0,open=0;
-    for(const p of S.projects){for(const x of p.payments||[])if(String(x.date).startsWith(ym))month+=+x.amount||0;open+=Math.max((+p.price||0)-paidOf(p),0)}
+    const ym=monthPrefix();let month=0,open=0,gain=0;
+    for(const p of S.projects){for(const x of p.payments||[])if(String(x.date).startsWith(ym)){month+=+x.amount||0;gain+=baseOf(x)}open+=Math.max((+p.price||0)-paidOf(p),0)}
+    const teamComm=Object.values(S.members).filter(m=>m.role!=="owner").reduce((a,m)=>a+workerStats(m.id).monthComm,0);
     const active=S.projects.filter(p=>p.status!=="done").length;
     const up=S.appts.filter(a=>a.date>=todayIso()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,4);
     const rn=renewals();const pend=pendingList();
@@ -533,7 +665,10 @@ function vHome(){
      <div class="stat"><span>${t("statActive")}</span><b class="num">${active}</b></div>
      <div class="stat"><span>${t("statMonth")}</span><b class="num">${money(month)}</b></div>
      <div class="stat"><span>${t("statOpen")}</span><b class="num">${money(open)}</b></div></div>
+    <section class="card"><div class="kpi-row"><div><span>${t("profitMonth")}</span><b class="num">${money(gain)}</b></div><div><span>${t("teamMonth")}</span><b class="num">${money(teamComm)}</b></div><div><span>= ${S.lang==="ar"?"صافي":"Netto"}</span><b class="num" style="color:var(--ok)">${money(gain-teamComm)}</b></div></div></section>
+    ${presBtn()}
     <section class="card"><h2>${t("todo")}</h2><div class="list">${todoHtml(todoList(S.clients))}</div></section>
+    ${topSellers()}
     <section class="card"><div class="row between"><h2>${t("upcoming")}</h2><button class="btn sm" data-act="tab" data-v="appts">${t("allAppts")}</button></div>
      <div class="list">${up.length?up.map(apptItem).join(""):`<div class="empty">${t("noUpcoming")}</div>`}</div></section>
     <section class="card"><h2>${t("renewals")}</h2><div class="list">${rn.length?rn.map(r=>{
@@ -549,6 +684,8 @@ function vHome(){
   return `<div><h1>${t("hello",{n:esc(first)})}</h1><p class="muted">${t("helloSub")}</p></div>
   <section class="hero"><span class="sub">${t("willGet")}</span><span class="big num">${money(Math.max(0,w.open))}</span>
    <div class="minis"><div><span>${t("earned")}</span><b class="num">${money(w.earned)}</b></div><div><span>${t("paidOut")}</span><b class="num">${money(w.out)}</b></div><div><span>${t("thisMonth")}</span><b class="num">${money(w.monthComm)}</b></div></div></section>
+  ${presBtn()}
+  ${ctOf(me).type!=="provision"?contractCard(me,w):""}
   ${fs.every(x=>x.ok)?"":`<section class="card"><h2>${t("firstSteps")}</h2><div class="list">${fs.map(x=>`<button class="item" data-act="${x.act}"><div class="avatar" style="${x.ok?"background:var(--ok-soft);color:var(--ok)":""}">${x.ok?"✓":"○"}</div><div class="grow"><div class="t" style="${x.ok?"text-decoration:line-through;color:var(--muted)":""}">${x.txt}</div></div>${ic("chev","chev")}</button>`).join("")}</div></section>`}
   <div class="tiles">
    <button class="tile" data-act="add"><span class="ic">${ic("add")}</span>${t("q_new")}<small>${t("q_newS")}</small></button>
@@ -557,6 +694,7 @@ function vHome(){
    <button class="tile" data-act="tab" data-v="invite"><span class="ic">${ic("invite")}</span>${t("q_invite")}<small>${t("q_inviteS")}</small></button>
   </div>
   <section class="card"><h2>${t("todo")}</h2><div class="list">${todoHtml(todoList(mine))}</div></section>
+  ${topSellers()}
   <section class="card"><div class="row between"><h2>${t("myNumbers")}</h2><button class="btn sm" data-act="tab" data-v="clients">${t("open")}</button></div>
    <div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat flat" style="box-shadow:none;background:var(--sunk)"><span>${t("n_all")}</span><b class="num">${mine.length}</b></div><div class="stat" style="box-shadow:none;background:var(--info-soft)"><span>${t("n_hot")}</span><b class="num">${hot}</b></div><div class="stat" style="box-shadow:none;background:var(--ok-soft)"><span>${t("n_won")}</span><b class="num">${won}</b></div></div></section>`;
 }
@@ -621,12 +759,16 @@ function vCheck(){
 function vSales(){
   const c=cfg();
   return `<h1>${t("salesTitle")}</h1>
+  ${presBtn()}
+  <section class="card"><div class="sec-h"><h2>⭐ ${t("refsT")}</h2><span class="pill p-gold num">${REF_TOTAL}</span></div><p class="small muted">${t("refsS")}</p>${refsHtml()}
+   <a class="btn" href="${IG_URL}" target="_blank" rel="noopener">▶ ${t("videosIg")}</a></section>
+  <section class="card"><h2>🌐 ${t("demosT")}</h2><p class="small muted">${t("demosS")}</p>${demosHtml()}</section>
   <section class="card"><h2>${t("examples")}</h2><p class="small muted">${t("exHint")}</p>
    <div class="list">${c.examples.map(e=>`<div class="item static"><div class="grow"><div class="t" style="white-space:normal">${esc(e.t)}</div><div class="s" dir="ltr" style="text-align:start">${esc(e.u.replace(/^https?:\/\//,""))}</div></div>
     <a class="btn sm primary" href="${esc(e.u)}" target="_blank" rel="noopener">${t("openL")}</a><a class="btn sm" href="${waLink("",e.t+"\n"+e.u)}" target="_blank" rel="noopener" aria-label="${t("share")}">${ic("wa")}</a></div>`).join("")}</div></section>
   <section class="card"><h2>${t("flow")}</h2><ol class="steps">${[1,2,3,4,5].map(i=>`<li>${t("flow"+i)}</li>`).join("")}</ol></section>
   <section class="card"><h2>${t("pitch")}</h2><div class="small muted" dir="ltr" style="text-align:start">Deutsch · für den Kunden</div><ul style="margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px" dir="ltr">${c.pitch.map(x=>`<li style="text-align:start">${esc(x)}</li>`).join("")}</ul></section>
-  <section class="card"><h2>${t("prices")}</h2><div style="white-space:pre-wrap;font-weight:600" dir="ltr">${esc(c.prices)}</div></section>
+  <section class="card"><h2>${t("prices")}</h2><div dir="ltr" style="display:flex;flex-direction:column;gap:6px">${PRICE_LINES.map(([a,b])=>`<div class="row between" style="flex-wrap:nowrap;border-bottom:1px solid var(--line);padding-bottom:6px"><span>${a}</span><b class="num" style="white-space:nowrap">${b}</b></div>`).join("")}</div>${c.prices&&!/800\s*€/.test(c.prices)?`<div style="white-space:pre-wrap;font-weight:600" dir="ltr">${esc(c.prices)}</div>`:""}<button class="btn sm" style="align-self:flex-start" data-act="presJump" data-v="6">🎬 ${t("pres")}</button></section>
   <section class="card"><h2>${t("faqT")}</h2>${[1,2,3,4,5].map(i=>`<details class="faq"><summary>${t("faq"+i+"q")}</summary><p>${t("faq"+i+"a")}</p></details>`).join("")}</section>
   <button class="btn wide" data-act="tab" data-v="check">${ic("check")}${t("check")}</button>`;
 }
@@ -656,8 +798,8 @@ function vProject(id){
   <section class="card"><div class="row between"><h2>${t("payments")}</h2><button class="btn sm primary" data-act="addPayment" data-id="${p.id}">＋ ${t("addPayment")}</button></div>
    <div class="row between small"><span>${t("paid")} <b class="num">${money(paid)}</b> ${t("of")} <span class="num">${money(price)}</span></span><span>${t("remaining")} <b class="num" style="color:${rem>0?"var(--bad)":"var(--ok)"}">${money(rem)}</b></span></div>
    <div class="bar"><i style="width:${pctBar}%"></i></div>
-   <div class="small"><span class="muted">${t("found")}:</span> <b>${esc(finderLabel(p.finder))}</b>${finderKey(p.finder)?` · ${t("commission")} <span class="num">${+p.finder.pct||0}%</span> = <b class="num">${money(commOf(p))}</b>`:""}</div>
-   <div class="list">${pays.length?pays.map(x=>`<div class="item static"><div class="grow"><div class="t num" style="text-align:start">${money(x.amount)}</div><div class="s">${fmtDate(x.date)}${x.note?" · "+esc(x.note):""}</div></div><button class="btn sm danger" data-act="delPayment" data-id="${p.id}" data-pid="${x.id}">${t("del")}</button></div>`).join(""):`<div class="empty">${t("noPayments")}</div>`}</div></section>
+   <div class="small"><span class="muted">${t("found")}:</span> <b>${esc(finderLabel(p.finder))}</b>${finderKey(p.finder)?` · ${t("commission")} <span class="num">${+p.finder.pct||0}%</span> = <b class="num">${money(commOf(p))}</b><div class="tiny muted">${t("commFromProfit")} · ${t("profitL")} ${money(profitOf(p))}</div>`:""}</div>
+   <div class="list">${pays.length?pays.map(x=>`<div class="item static"><div class="grow"><div class="t num" style="text-align:start;white-space:normal">${money(x.amount)}${x.profit!=null&&x.profit!==""?` <span class="pill p-gold">${t("profitL")} ${money(x.profit)}</span>`:""}</div><div class="s" style="white-space:normal">${fmtDate(x.date)}${x.note?" · "+esc(x.note):""}${finderKey(p.finder)?" · "+t("commission")+" "+money(baseOf(x)*(+p.finder.pct||0)/100):""}</div></div><button class="btn sm" data-act="editPayment" data-id="${p.id}" data-pid="${x.id}" aria-label="${t("editPayment")}">✎</button><button class="btn sm danger" data-act="delPayment" data-id="${p.id}" data-pid="${x.id}">${t("del")}</button></div>`).join(""):`<div class="empty">${t("noPayments")}</div>`}</div></section>
   ${+p.monthly>0||p.domain?`<section class="card"><h2>${t("renewals").split("(")[0]}</h2><dl class="kv">${+p.monthly>0?`<dt>${t("monthly")}</dt><dd><span class="num">${money(p.monthly)}</span> · ${t("nextDue")}: ${fmtDate(p.nextDue)}</dd>`:""}${p.domain?`<dt>${t("domain")}</dt><dd>${fmtDate(p.domain)}</dd>`:""}</dl>${+p.monthly>0?`<button class="btn" data-act="subPaid" data-id="${p.id}">✓ ${t("subPaid")}</button>`:""}</section>`:""}
   <section class="card"><h2>${t("tasks")}</h2><div>${(p.tasks||[]).map(x=>`<label class="task ${x.done?"done":""}"><input type="checkbox" data-act="toggleTask" data-id="${p.id}" data-tid="${x.id}" ${x.done?"checked":""}><span style="flex:1">${esc(x.text)}</span><button class="btn sm danger" type="button" data-act="delTask" data-id="${p.id}" data-tid="${x.id}">×</button></label>`).join("")}</div>
    <form class="row" data-form="task" data-id="${p.id}" style="flex-wrap:nowrap"><input id="newTask" name="text" placeholder="${t("addTask")}" required autocomplete="off"><button class="btn" type="submit">${t("addB")}</button></form></section>
@@ -688,7 +830,9 @@ function vWorker(uid){
   return `${backBtn()}
   <div class="row" style="flex-wrap:nowrap"><div class="avatar lg">${esc(initials(m.name))}</div><div class="grow"><h1>${esc(m.name)}</h1><div class="small muted">${m.active===false?`<b style="color:var(--bad)">${m.status==="pending"?t("pending"):t("stopped")}</b> · `:""}<span class="num">${esc(m.email||"")}</span></div></div></div>
   <div class="acts">${m.phone?`<a class="btn" href="tel:${esc(telNum(m.phone))}">${ic("phone")}${t("call")}</a><a class="btn" href="${waLink(m.phone)}" target="_blank" rel="noopener">${ic("wa")}${t("whatsapp")}</a>`:""}<button class="btn" data-act="editWorker" data-id="${uid}">${ic("note")}${t("edit")}</button></div>
-  <button class="btn primary wide" data-act="payout" data-key="m:${uid}" data-name="${esc(m.name)}" data-amt="${Math.max(0,w.open).toFixed(2)}">💶 ${t("payOut")}</button>
+  <button class="btn gold wide" data-act="viewAs" data-id="${uid}">👁 ${t("viewAs",{n:esc(String(m.name||"").split(" ")[0])})}</button>
+  <div class="grid2"><button class="btn primary" data-act="payout" data-key="m:${uid}" data-name="${esc(m.name)}" data-amt="${Math.max(0,w.open).toFixed(2)}">💶 ${t("payOut")}</button>${w.salary?`<button class="btn" data-act="paySalary" data-id="${uid}" data-amt="${w.salaryOpenM.toFixed(2)}">🧾 ${t("paySalary")}</button>`:`<button class="btn" data-act="editWorker" data-id="${uid}">📄 ${t("contract")}</button>`}</div>
+  ${contractCard(m,w)}
   ${S.notes[uid]?`<div class="note" style="white-space:pre-wrap">${esc(S.notes[uid])}</div>`:""}
   ${statGrid(w)}
   <section class="card"><dl class="kv">
@@ -697,10 +841,18 @@ function vWorker(uid){
    ${pv.address?`<dt>${t("address")}</dt><dd>${esc(pv.address)}</dd>`:""}${pv.iban?`<dt>IBAN</dt><dd class="num" style="text-align:start">${esc(pv.iban)}</dd>`:""}
    <dt>${t("defaultPct")}</dt><dd class="num" style="text-align:start">${+(m.pct??30)}%</dd><dt>${t("joined")}</dt><dd>${fmtTs(m.joinedAt)}</dd></dl></section>
   <section class="card"><h2>${t("clients")} <span class="num muted">${leads.length}</span></h2><div class="list">${leads.length?leads.slice(0,30).map(c=>clientItem(c,false)).join(""):`<div class="empty">—</div>`}</div></section>
-  <section class="card"><h2>${t("myProjects")}</h2><div class="list">${w.ps.length?w.ps.map(p=>`<button class="item" data-act="openProject" data-id="${p.id}"><div class="grow"><div class="t">${esc(cTitle(clientOf(p.clientId))||p.title)}</div><div class="s">${esc(p.title)} · ${t("paid")} <span class="num">${money(paidOf(p))}</span> × <span class="num">${+p.finder.pct||0}%</span></div></div><b class="num">${money(commOf(p))}</b></button>`).join(""):`<div class="empty">—</div>`}</div></section>
+  <section class="card"><h2>${t("myProjects")}</h2><div class="list">${w.ps.length?w.ps.map(p=>`<button class="item" data-act="openProject" data-id="${p.id}"><div class="grow"><div class="t">${esc(cTitle(clientOf(p.clientId))||p.title)}</div><div class="s">${esc(p.title)} · ${t("profitL")} <span class="num">${money(profitOf(p))}</span> × <span class="num">${+p.finder.pct||0}%</span></div></div><b class="num">${money(commOf(p))}</b></button>`).join(""):`<div class="empty">—</div>`}</div></section>
   <section class="card"><h2>${t("recruits")}</h2><div class="small muted">${t("bonusTxt")}</div><div class="list">${w.recruits.length?w.recruits.map(r=>`<div class="item static"><div class="avatar">${esc(initials(r.name))}</div><div class="grow"><div class="t">${esc(r.name)}</div></div>${w.hasPaid(r.id)?`<span class="pill p-ok">${t("bonusDone")} · <span class="num">${money(REF_BONUS)}</span></span>`:`<span class="pill s-new">${t("bonusWait")}</span>`}</div>`).join(""):`<div class="empty">—</div>`}</div></section>
-  ${log.length?`<section class="card"><h2>${t("payoutsLog")}</h2><div class="list">${log.map(x=>`<div class="item static"><div class="grow"><div class="t num" style="text-align:start">${money(x.amount)}</div><div class="s">${fmtDate(x.date)}</div></div><button class="btn sm danger" data-act="delPayout" data-id="${x.id}">×</button></div>`).join("")}</div></section>`:""}`;
+  ${log.length?`<section class="card"><h2>${t("payoutsLog")}</h2><div class="list">${log.map(x=>`<div class="item static"><div class="grow"><div class="t num" style="text-align:start">${money(x.amount)} ${x.type==="salary"?`<span class="pill p-gold">${t("salaryMonth").split(" ")[0]}</span>`:""}</div><div class="s">${fmtDate(x.date)}</div></div><button class="btn sm danger" data-act="delPayout" data-id="${x.id}">×</button></div>`).join("")}</div></section>`:""}`;
 }
+function contractCard(m,w){const c=ctOf(m);
+  const warn=c.type==="minijob"&&(w.salary+w.monthComm)>603;
+  return `<section class="card"><div class="sec-h"><h2>📄 ${uidIsMe(m.id)?t("myContract"):t("contract")}</h2><span class="pill ${c.type==="provision"?"s-new":"p-gold"}">${t("c_"+c.type)}</span></div>
+   ${c.type==="provision"?`<div class="small muted">${t("commission")}: <b class="num">${+(m.pct??30)}%</b> ${S.lang==="ar"?"من الربح":"vom Gewinn"}</div>`:`<div class="kpi-row"><div><span>${t("salary").replace(" (€)","")}</span><b class="num">${money(c.salary)}</b></div><div><span>${t("hours").replace(/ pro Woche| بالأسبوع/,"")}</span><b class="num">${+c.hours||0} h</b></div><div><span>${t("commission")}</span><b class="num">${c.comm!==false?(+(m.pct??30))+"%":"—"}</b></div></div>
+   <div class="row between small"><span>${t("salaryMonth")}</span><span>${t("salaryPaid")} <b class="num">${money(w.salaryPaidM)}</b> · ${t("salaryOpen")} <b class="num" style="color:${w.salaryOpenM>0?"var(--bad)":"var(--ok)"}">${money(w.salaryOpenM)}</b></span></div>`}
+   ${c.start?`<div class="tiny muted">${t("startDate")}: ${fmtDate(c.start)}</div>`:""}
+   ${warn?`<div class="note warn small">${t("minijobWarn",{s:money(w.salary+w.monthComm)})}</div>`:""}</section>`}
+const uidIsMe=id=>id===S.uid&&!S.owner;
 function outsiderRows(){
   const map={};
   for(const p of S.projects){if(p.finder?.kind!=="other")continue;const k=finderKey(p.finder);map[k]??={key:k,name:p.finder.name,earned:0,out:0};map[k].earned+=commOf(p)}
@@ -720,14 +872,14 @@ function vTeam(){
   <div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat"><span>${t("teamMonth")}</span><b class="num">${money(teamMonth)}</b></div><div class="stat"><span>${t("teamOpen")}</span><b class="num" style="color:var(--accent)">${money(teamOpen)}</b></div></div>
   <button class="tile" style="min-height:0;flex-direction:row;align-items:center" data-act="tab" data-v="invite"><span class="ic">${ic("invite")}</span><span class="grow">${t("inviteT")}<br><small>${t("inviteTxt")}</small></span>${ic("chev","chev")}</button>
   <section class="card"><h2>${t("ranking")}</h2>
-  <div class="list">${ws.length?ws.map(({m,w})=>`<button class="item" data-act="openWorker" data-id="${m.id}"><div class="avatar">${esc(initials(m.name))}</div><div class="grow"><div class="t">${esc(m.name)}${m.active===false?` <span class="pill p-bad">${t("stopped")}</span>`:""}</div><div class="s">${t("salesBy")} <span class="num">${money(w.sales)}</span> · ${t("clients")} <span class="num">${S.clients.filter(c=>foundByOf(c)===m.id).length}</span></div></div><div style="text-align:end"><b class="num" style="color:${w.open>0.004?"var(--accent)":"var(--muted)"}">${money(w.open)}</b><div class="tiny muted">${t("willGet")}</div></div></button>`).join(""):`<div class="empty">${t("noWorkers")}</div>`}</div>
+  <div class="list">${ws.length?ws.map(({m,w})=>`<button class="item" data-act="openWorker" data-id="${m.id}"><div class="avatar">${esc(initials(m.name))}</div><div class="grow"><div class="t">${esc(m.name)} ${ctPill(m)}${m.active===false?` <span class="pill p-bad">${t("stopped")}</span>`:""}</div><div class="s">${t("salesBy")} <span class="num">${money(w.sales)}</span> · ${t("clients")} <span class="num">${S.clients.filter(c=>foundByOf(c)===m.id).length}</span></div></div><div style="text-align:end"><b class="num" style="color:${w.open>0.004?"var(--accent)":"var(--muted)"}">${money(w.open)}</b><div class="tiny muted">${t("willGet")}</div></div></button>`).join(""):`<div class="empty">${t("noWorkers")}</div>`}</div>
   <button class="btn sm" style="align-self:flex-start" data-act="addMember">＋ ${t("addMember")}</button></section>
   ${outs.length?`<section class="card"><h2>${t("outsiders")}</h2><div class="list">${outs.map(o=>`<div class="item static"><div class="avatar">${esc(initials(o.name))}</div><div class="grow"><div class="t">${esc(o.name)}</div><div class="s">${t("commission")} <span class="num">${money(o.earned)}</span> · ${t("paidOut")} <span class="num">${money(o.out)}</span></div></div><button class="btn sm" data-act="payout" data-key="${esc(o.key)}" data-name="${esc(o.name)}" data-amt="${Math.max(0,o.earned-o.out).toFixed(2)}">${t("payOut")}</button></div>`).join("")}</div></section>`:""}`;
 }
 function vMore(){
   const me=S.members[S.uid]||S.me||{};
   const it=(act,icon,label,v)=>`<button class="item" data-act="${act}" ${v?`data-v="${v}"`:""}><div class="avatar" style="border-radius:12px">${ic(icon)}</div><div class="grow"><div class="t">${label}</div></div>${ic("chev","chev")}</button>`;
-  return `<section class="card"><div class="row" style="flex-wrap:nowrap"><div class="avatar lg">${esc(initials(me.name))}</div><div class="grow"><b style="font-size:18px">${esc(me.name||"")}</b><div class="small muted">${S.owner?t("owner"):t("member")} · <span class="num">${esc(S.email)}</span></div></div></div>
+  return `<section class="card"><div class="row" style="flex-wrap:nowrap"><div class="avatar lg">${esc(initials(me.name))}</div><div class="grow"><b style="font-size:18px">${esc(me.name||"")}</b><div class="small muted">${S.owner?t("owner"):t("member")} · <span class="num">${esc(S.preview?(me.email||""):S.email)}</span></div></div></div>
    <button class="btn" data-act="editMe">${ic("user")}${t("myProfile")}</button></section>
   <section class="card"><div class="list">
    ${S.owner?it("tab","appts",t("appts"),"appts")+it("tab","sales",t("salesTitle"),"sales"):""}
@@ -750,6 +902,136 @@ function vSettings(){
    <label class="f">${t("setPhone")}<input name="ownerPhone" type="tel" dir="ltr" value="${esc(c.ownerPhone)}"></label>
    <button class="btn primary" type="submit">${t("save")}</button></form>`;
 }
+/* =====================================================================
+   Referenzen, Beispiel-Websites, Präsentation
+   ===================================================================== */
+const PRICE_LINES=[["Website Basic","1.699 €"],["Website Business","2.499 €"],["Komplett-System (Website + Kasse)","2.999 €"],["Betreuung (optional, 90 Min.)","100 € / Monat"],["KI-Chatbot","179 € / Monat"],["WhatsApp-Chatbot","169 € / Monat"],["3D-Menü (AR)","129 € / Gericht"],["Eigene App","ab 2.699 €"],["Logo","299 €"],["Google-Profil","199 €"],["Social Media Start / Wachstum / Premium","690 / 1.290 / 1.990 € mtl."],["Start-Kombi","5.899 €"],["Restaurant-Komplett","8.299 €"]];
+const IG_URL="https://www.instagram.com/steinolivebykaram/";
+const REFS=[
+ {n:"7",b:"Beit Karam · Stein & Olive",s:"Passage mit 7 Geschäften: Online-Shop mit Lieferung, Fahrer-App, Scanner-Kasse, 10 Menü-Bildschirme",u:"https://stein-olive.de",g:"linear-gradient(150deg,#2B2118,#6B5130)",tag:"Hamburg-St. Georg"},
+ {n:"57",b:"Filialkette",s:"Systeme für 57 Filialen – aktuell in Arbeit",u:"",g:"linear-gradient(150deg,#0B1A2B,#1C5E77)",tag:"57 Standorte"},
+ {n:"🍔",b:"Burger Boss",s:"Online-Bestellung, Reservierung, Kasse, Küchendisplay, 3D-Menü",u:"https://burgerboss-hamburg.github.io",g:"linear-gradient(150deg,#3A0D0D,#B4361C)",tag:"Barmbek"},
+ {n:"5",b:"Center View",s:"5 Läden: Kasse, Lager, Kameras und Bildschirme",u:"",g:"linear-gradient(150deg,#132B23,#2E7D5B)",tag:"5 Läden"},
+ {n:"💅",b:"Nails New Style",s:"Online-Terminbuchung – ohne Treatwell-Gebühren",u:"https://nails-new-style.github.io/nails-new-style/",g:"linear-gradient(150deg,#3B1630,#B04A86)",tag:"Mundsburg"},
+ {n:"🫒",b:"L'Amira",s:"QR-Speisekarte und Druckmenü, syrisch-libanesische Küche",u:"",g:"linear-gradient(150deg,#1D2A14,#5E7A2E)",tag:"Steindamm"},
+ {n:"🎁",b:"Adam & Neuetalia",s:"Shop zum Personalisieren von Geschenken",u:"",g:"linear-gradient(150deg,#211B3D,#5B4BB0)",tag:"Steindamm"}
+];
+const REF_TOTAL="70+";
+const DEMOS=[
+ {p:"demo/fahrschule/",e:"🚗",b:"Fahrschule",s:"Anmeldung & Preise",g:"linear-gradient(140deg,#FFD23F,#FF8A00)"},
+ {p:"demo/friseur/",e:"✂️",b:"Friseur",s:"Online-Termin",g:"linear-gradient(140deg,#1C1A17,#8C7353)"},
+ {p:"demo/shisha/",e:"💨",b:"Shisha-Bar",s:"Menü & Reservierung",g:"linear-gradient(140deg,#16052B,#7B2CBF)"},
+ {u:"https://burgerboss-hamburg.github.io",e:"🍔",b:"Restaurant",s:"Bestellung & Kasse",g:"linear-gradient(140deg,#3A0D0D,#E04E1B)"},
+ {u:"https://nails-new-style.github.io/nails-new-style/",e:"💅",b:"Nagelstudio",s:"Terminbuchung",g:"linear-gradient(140deg,#3B1630,#E07BB5)"},
+ {u:"https://stein-olive.de",e:"🛒",b:"Supermarkt",s:"Shop mit Lieferung",g:"linear-gradient(140deg,#2B2118,#B8913F)"},
+ {u:"https://burgerboss-hamburg.github.io/ar.html",e:"📱",b:"3D-Menü (AR)",s:"Mit dem Handy öffnen",g:"linear-gradient(140deg,#0B1A2B,#0E9F9A)"}
+];
+/* Screenshots aus den Videos: Dateien in img/videos/ ablegen und hier eintragen */
+const SHOTS=[];
+const demoUrl=d=>d.u||new URL(d.p,location.href.split("#")[0]).href;
+function refsHtml(max){return `<div class="refs">${REFS.slice(0,max||99).map(r=>`<${r.u?`a href="${esc(r.u)}" target="_blank" rel="noopener"`:"div"} class="ref" style="background:${r.g}"><span class="tag">${esc(r.tag)}</span><span class="n">${esc(r.n)}</span><b>${esc(r.b)}</b><small>${esc(r.s)}</small></${r.u?"a":"div"}>`).join("")}</div>`}
+function demosHtml(){return `<div class="demo-grid">${DEMOS.map(d=>`<a class="demo" href="${esc(demoUrl(d))}" target="_blank" rel="noopener"><div class="th" style="background:${d.g}">${d.e}</div><div class="x"><b>${esc(d.b)}</b><small>${esc(d.s)}</small></div></a>`).join("")}</div>`}
+function presBtn(){return `<button class="pres-open" data-act="pres"><span class="ic">🎬</span><span class="grow"><b>${t("pres")}</b><small>${t("presS")}</small></span>${ic("chev","chev")}</button>`}
+function topSellers(){
+  const ym=monthPrefix();const cnt={};
+  for(const p of S.projects){if(p.finder?.kind!=="member")continue;const first=(p.payments||[]).map(x=>String(x.date)).sort()[0];if(first&&first.startsWith(ym))cnt[p.finder.id]=(cnt[p.finder.id]||0)+1}
+  const rows=Object.entries(cnt).filter(([id])=>S.members[id]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const medal=["🥇","🥈","🥉","4","5"];
+  return `<section class="card"><h2>🏆 ${t("topSellers")}</h2><div class="list">${rows.length?rows.map(([id,n],i)=>`<div class="item static"><div class="avatar" style="background:${i<3?"var(--gold-soft)":"var(--sunk)"}">${medal[i]}</div><div class="grow"><div class="t">${esc(memberName(id))}${id===S.uid?` <span class="pill p-ok">${S.lang==="ar"?"إنت":"Du"}</span>`:""}</div></div><b class="num">${n} ${t("sold")}</b></div>`).join(""):`<div class="empty">${t("topEmpty")}</div>`}</div></section>`;
+}
+
+/* ---------- Präsentation (für den Kunden auf Deutsch, Tipps in der App-Sprache) ---------- */
+const TIP=(de,ar)=>({de,ar});
+const box=(i,b,s,cls="")=>`<div class="bx ${cls}">${i?`<span class="i">${i}</span>`:""}<b>${b}</b>${s?`<span>${s}</span>`:""}</div>`;
+const pkg=(tag,price,unit,feats,hot)=>`<div class="bx ${hot?"hot":""}">${hot?`<span class="badge2">${hot}</span>`:""}<b>${tag}</b><div class="price num">${price}<small> ${unit}</small></div><ul class="ck">${feats.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
+const PRES=[
+ {h:()=>`<div class="emoji">💎</div><span class="eb">Diamond Trust Sites · Hamburg</span><h2>Mehr Kunden.<br><em>Weniger Stress.</em></h2><p class="lead">Websites, Kassensysteme, Social Media und Videos – alles aus einer Hand. Von einem Team aus Hamburg, für Läden in Hamburg.</p>
+  <div class="g">${box("🏪",REF_TOTAL+" Standorte","nutzen schon unsere Systeme")}${box("🤝","0 € Anzahlung","Sie zahlen erst, wenn es läuft")}</div>`,
+  tip:TIP("Stell dich kurz vor: „Ich bin … von Diamond Trust Sites. Darf ich Ihnen in 3 Minuten zeigen, was wir für Läden wie Ihren machen?“","عرّف عن حالك: «أنا … من Diamond Trust Sites. بتسمحلي فرجيك بـ 3 دقايق شو منعمل لمحلات متل محلك؟»")},
+ {h:()=>`<span class="eb">Kennen Sie das?</span><h2>Viel Arbeit –<br><em>zu wenig davon kommt an.</em></h2>
+  <div class="g">${box("📞","Das Telefon klingelt…","…und gerade hat niemand Zeit.")}${box("💸","Lieferando kassiert mit","bei jeder einzelnen Bestellung")}${box("🔍","Google findet Sie nicht","neue Kunden gehen zur Konkurrenz")}${box("📱","Instagram schläft","keine Zeit für Posts und Videos")}</div>`,
+  tip:TIP("Frag: „Was davon kennen Sie?“ – und dann lass ihn reden. Wer redet, kauft.","اسأله: «أي واحدة من هدول بتعرفها؟» – وخليه يحكي. اللي بيحكي بيشتري.")},
+ {h:()=>`<span class="eb">Unsere Lösung</span><h2>Ein Partner.<br><em>Alles erledigt.</em></h2>
+  <div class="g">${box("🌐","Websites & Systeme","Online-Bestellung, Termine, Kasse, QR-Menü, 3D-Menü, Apps")}${box("📲","Social Media","Wir posten, filmen und antworten für Sie")}${box("🎥","Foto & Video","Reels, Werbevideos, Speisefotos")}${box("🎯","Werbeanzeigen","Instagram, TikTok und Google – gezielt in Hamburg")}</div>`,
+  tip:TIP("Nicht alles erklären! Frag, was ihn am meisten interessiert, und spring dahin (oben auf die Striche tippen).","لا تشرح كلشي! اسأله شو أكتر شي بيهمه ونطّ لعنده (اضغط عالخطوط فوق).")},
+ {h:()=>`<span class="eb">Für wen wir arbeiten</span><div class="big-n num">${REF_TOTAL}</div><h2>Standorte vertrauen uns schon.</h2>${refsHtml(4)}`,
+  tip:TIP("Tipp auf eine Karte: Die Seite öffnet sich live. Zeig Stein & Olive – das beeindruckt am meisten.","اضغط على أي كرت بتفتح الصفحة لايف. فرجيه Stein & Olive – هي أكتر شي بتبهر.")},
+ {h:()=>`<span class="eb">Videos, die verkaufen</span><h2>So sehen <em>unsere Reels</em> aus.</h2>
+  <div class="shots">${(SHOTS.length?SHOTS:["🎬","🫒","🥙"]).slice(0,6).map(x=>/\.(jpe?g|png|webp)$/i.test(x)?`<div style="background-image:url('${esc(x)}')"></div>`:`<div style="background:linear-gradient(160deg,#2B2118,#6B5130)">${x}</div>`).join("")}</div>
+  <a class="cta alt" href="${IG_URL}" target="_blank" rel="noopener">▶ Alle Videos auf Instagram ansehen</a>`,
+  tip:TIP("Öffne Instagram und spiel ein Video ab. 10 Sekunden reichen – dann zurück.","افتح الإنستا وشغّل فيديو. 10 ثواني بيكفوا – بعدين ارجع.")},
+ {h:()=>`<span class="eb">Live ausprobieren</span><h2>Muster für <em>jede Branche</em>.</h2><p class="lead">Tippen Sie einfach drauf – das ist echt, kein Bild.</p>${demosHtml()}`,
+  tip:TIP("Gib dem Kunden das Handy in die Hand. Wer selbst tippt, will es haben.","حط الموبايل بإيد الزبون. اللي بيجرب بإيده بيصير بدو ياه.")},
+ {h:()=>`<span class="eb">Websites & Systeme · einmalig</span><h2>Einmal zahlen.<br><em>Es gehört Ihnen.</em></h2>
+  <div class="g1">${pkg("Basic","1.699 €","einmalig",["One-Page-Website, fürs Handy gemacht","WhatsApp & Telefon mit einem Tipp","Google Maps & Öffnungszeiten","Impressum & Datenschutz"])}
+  ${pkg("Business","2.499 €","einmalig",["Bis 6 Seiten, 2 Sprachen","Online-Buchung oder Bestellung","Google-Profil eingerichtet","Besser gefunden bei Google in Hamburg"])}
+  ${pkg("Komplett-System","2.999 €","einmalig",["Website + Kassensystem","QR-Bestellung am Tisch","3D-Menü & Küchenbildschirm","Dashboard mit Umsätzen"],"Für Restaurants")}</div>
+  ${box("🛠️","Optional: Betreuung – 100 € / Monat","90 Minuten im Monat für Änderungen, Updates und Pflege. Freiwillig, kein Pflicht-Abo.")}`,
+  tip:TIP("Preis sagen und kurz still sein. Dann: „Und Sie zahlen erst, wenn alles läuft.“","قول السعر واسكت شوي. بعدين: «وما بتدفع غير لما كلشي يمشي.»")},
+ {h:()=>`<span class="eb">Rechnen Sie selbst</span><h2>Was kostet Sie <em>Lieferando</em>?</h2>
+  <div class="bx calc" id="presCalc">
+   <label>Bestellungen pro Tag <b class="num" id="pc-o-v">20</b></label><input type="range" id="pc-o" min="3" max="120" value="20">
+   <label>Ø Bestellwert <b class="num" id="pc-v-v">25 €</b></label><input type="range" id="pc-v" min="8" max="80" value="25">
+   <label>Provision <b class="num" id="pc-p-v">13 %</b></label><input type="range" id="pc-p" min="5" max="35" value="13">
+  </div>
+  <div class="vs"><div class="bx bad"><span>Provision pro Jahr</span><div class="price num" id="pc-year">–</div></div><div class="bx hot"><span>Eigenes System</span><div class="price num">2.999 €<small> einmalig</small></div></div></div>
+  <div class="bx"><b id="pc-pay">–</b><span>Beispielrechnung. Lieferando-Gebühren hängen vom Vertrag ab (eigene Fahrer ca. 13 %, mit Lieferung ca. 30 %).</span></div>`,
+  tip:TIP("Frag den Chef nach seinen Zahlen und schieb die Regler zusammen mit ihm. Das überzeugt mehr als jedes Wort.","اسأل المعلم عن أرقامه وحرّك الأزرار معه. هالشي بيقنع أكتر من أي حكي."),after:bindCalc},
+ {h:()=>`<span class="eb">Extras</span><h2>Noch mehr <em>Möglichkeiten</em>.</h2>
+  <div class="g">${box("🤖","KI-Chatbot","Beantwortet Fragen rund um die Uhr · <b>179 € / Monat</b>")}${box("💬","WhatsApp-Bot","Nimmt Bestellungen & Termine an · <b>169 € / Monat</b>")}${box("🍽️","3D-Menü (AR)","Gerichte in 3D auf dem Tisch · <b>129 € pro Gericht</b>")}${box("📱","Eigene App","Für jede Branche · <b>ab 2.699 €</b>")}${box("✒️","Logo-Design","Logo, Farben, Schriften · <b>299 €</b>")}${box("⭐","Google-Profil","Profil, Fotos, Bewertungs-QR · <b>199 €</b>")}</div>`,
+  tip:TIP("Extras nur zeigen, wenn er fragt oder wenn es passt (z. B. Bot für viele Anrufe).","الإضافات فرجيه ياها بس إذا سأل أو إذا بتناسبه (مثلاً البوت إذا عنده تلفونات كتير).")},
+ {h:()=>`<span class="eb">Social Media · monatlich</span><h2>Wir machen Ihr Instagram. <em>Sie machen Umsatz.</em></h2>
+  <div class="g1">${pkg("Start","690 €","/ Monat",["8 Reels pro Monat","4 Bild-Posts","Instagram","1 Drehtag"])}
+  ${pkg("Wachstum","1.290 €","/ Monat",["12 Reels + 8 Posts + Stories","Instagram + TikTok","2 Drehtage","Wir antworten auf Kommentare & DMs"],"Am beliebtesten")}
+  ${pkg("Premium","1.990 €","/ Monat",["16 Reels, 12 Posts, tägliche Stories","Instagram, TikTok, Facebook","4 Drehtage","Werbeanzeigen-Betreuung inklusive"])}</div>
+  <div class="bx"><span>Mindestlaufzeit 3 Monate, danach monatlich kündbar. Werbebudget zahlen Sie direkt an Meta/Google.</span></div>`,
+  tip:TIP("Empfiehl „Wachstum“. Die meisten nehmen das mittlere Paket.","انصحه بـ «Wachstum». أغلب الناس بياخدوا الباقة النص.")},
+ {h:()=>`<span class="eb">Foto & Video · einzeln buchbar</span><h2>Bilder, die <em>Hunger machen</em>.</h2>
+  <div class="g">${box("📸","Speise- & Produktfotos","bis 30 Fotos · <b>290 €</b>")}${box("👥","Team-Fotos","bis 10 Personen · <b>250 €</b>")}${box("🎞️","Reels-Paket","10 Kurzvideos · <b>790 €</b>")}${box("🎉","Eröffnungs-Video","1 Video + 3 Reels · <b>590 €</b>")}${box("🎬","Werbefilm","bis 60 Sek. mit Sprecher · <b>890 €</b>",)}${box("👉","Guter Einstieg","Erst Fotos testen, dann Monatspaket")}</div>`,
+  tip:TIP("Zögert er? Biete die Fotos für 290 € als kleinen Start an.","إذا متردد؟ اعرض عليه الصور بـ 290 € كبداية صغيرة.")},
+ {h:()=>`<span class="eb">Werbeanzeigen · monatlich</span><h2>Neue Kunden <em>aus Hamburg</em>.</h2>
+  <div class="g1">${pkg("Ads Basic","390 €","/ Monat",["Instagram & Facebook","2 Kampagnen gleichzeitig","Zielgruppe Hamburg & Umgebung","Monatsbericht"])}
+  ${pkg("Ads Pro","15 %","vom Budget · mind. 590 €",["Meta + Google + TikTok","Laufende Tests","2 Anzeigen-Videos pro Monat","Wöchentlicher Check"])}</div>
+  <div class="bx"><span>Das Werbebudget zahlen Sie direkt an Meta oder Google – volle Transparenz.</span></div>`,
+  tip:TIP("Nur bei Läden, die schon Social Media machen oder schnell Kunden brauchen.","بس للمحلات اللي عندها سوشيال ميديا أو بدها زبائن بسرعة.")},
+ {h:()=>`<span class="eb">Kombi-Angebote</span><h2>Alles zusammen –<br><em>und günstiger.</em></h2>
+  <div class="g1"><div class="bx hot"><span class="badge2">Sie sparen 470 €</span><b>Start-Kombi</b><span>Website Business + 3 Monate Social Media Wachstum</span><div class="price num">5.899 €<small> statt 6.369 €</small></div></div>
+  <div class="bx hot"><span class="badge2">Sie sparen 670 €</span><b>Restaurant-Komplett</b><span>Komplett-System + 3 Monate Social Media Premium</span><div class="price num">8.299 €<small> statt 8.969 €</small></div></div></div>`,
+  tip:TIP("Die Kombi ist dein stärkstes Argument: ein Partner für alles, und er spart Geld.","الكومبي أقوى سلاح عندك: شريك واحد لكلشي، وكمان بيوفّر مصاري.")},
+ {h:()=>`<span class="eb">Ohne Risiko</span><h2>Sie gehen <em>kein Risiko</em> ein.</h2>
+  <div class="g1">${box("🤝","Keine Anzahlung","Wir bauen zuerst. Sie testen. Erst dann zahlen Sie.")}${box("🔓","Kein Pflicht-Abo","Website & System gehören Ihnen – einmal zahlen.")}${box("🛟","Hilfe ein Leben lang","Bei technischen Problemen kostenlos. Änderungen über die Betreuung.")}</div>
+  <div class="g">${box("1","Gespräch","kostenlos & unverbindlich")}${box("2","Plan & Festpreis","keine Überraschungen")}${box("3","Bauen & testen","Sie geben frei")}${box("4","Start","wir bleiben für Sie da")}</div>`,
+  tip:TIP("Das ist der Moment: „Wir bauen Ihnen eine Testversion – kostenlos. Wann passt es Ihnen?“","هون اللحظة: «منعملك نسخة تجريبية – ببلاش. إمتى بيناسبك؟»")},
+ {h:()=>{const me=S.members[S.uid]||S.me||{};const ph=me.phone||cfg().ownerPhone;return `<div class="emoji">🚀</div><span class="eb">Nächster Schritt</span><h2>Wollen wir <em>starten?</em></h2>
+  <p class="lead">Wir bauen Ihnen eine kostenlose Testversion mit Ihrem Logo und Ihren Preisen. Ohne Risiko.</p>
+  ${box("👤",esc(me.name||"Diamond Trust Sites"),`<span class="num">${esc(ph||"")}</span>`)}
+  ${ph?`<a class="cta" href="${waLink(ph,"Hallo, hier ist Diamond Trust Sites. Danke für das nette Gespräch! Hier meine Nummer für Ihre kostenlose Testversion.")}" target="_blank" rel="noopener">${ic("wa")} Nummer per WhatsApp austauschen</a>`:""}`},
+  tip:TIP("Nicht vergessen: Kunden nach dem Besuch in der App eintragen und Erinnerung setzen!","لا تنسى: سجّل الزبون بالتطبيق بعد الزيارة وحط تذكير!")}
+];
+function openPres(i){S.pres=Math.max(0,Math.min(PRES.length-1,i||0));if(S.presTip==null)S.presTip=!S.owner||!!S.preview;renderPres()}
+function presGo(d){if(S.pres==null)return;const n=S.pres+d;if(n<0)return;if(n>=PRES.length){closePres();return}S.pres=n;renderPres()}
+function closePres(){S.pres=null;const el=document.getElementById("pres");if(el)el.remove();document.body.style.overflow=""}
+function renderPres(){
+  let el=document.getElementById("pres");
+  if(S.pres==null){if(el)el.remove();return}
+  if(!el){el=document.createElement("div");el.id="pres";el.className="pres";el.setAttribute("dir","ltr");el.setAttribute("lang","de");document.body.appendChild(el);document.body.style.overflow="hidden";bindSwipe(el)}
+  const sl=PRES[S.pres];const last=S.pres===PRES.length-1;const tip=sl.tip?.[S.lang]||sl.tip?.de;
+  el.innerHTML=`<div class="top"><div class="prog">${PRES.map((_,k)=>`<i class="${k<=S.pres?"on":""}" data-act="presJump" data-v="${k}" style="cursor:pointer;height:6px;margin:-1.5px 0"></i>`).join("")}</div><button class="x" data-act="presClose" aria-label="${t("close")}">✕</button></div>
+  <div class="stage"><div class="slide">${sl.h()}${S.presTip&&tip?`<div class="tip" dir="${S.lang==="ar"?"rtl":"ltr"}" lang="${S.lang}">💡 ${tip}</div>`:""}</div></div>
+  <div class="bot"><button class="pv" data-act="presPrev" aria-label="${t("back")}" ${S.pres===0?"disabled style='opacity:.35'":""}>‹</button><button class="tp" data-act="presTip" aria-label="Tipp">💡</button><button class="nx" data-act="presNext">${last?"Fertig ✓":"Weiter ›"}</button></div>`;
+  el.querySelector(".stage").scrollTop=0;
+  if(sl.after)sl.after();
+}
+function bindSwipe(el){let x0=null,y0=null;el.addEventListener("touchstart",e=>{if(e.target.closest("input"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  el.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)presGo(dx<0?1:-1)},{passive:true})}
+function bindCalc(){
+  const g=id=>document.getElementById(id);const f=n=>new Intl.NumberFormat("de-DE",{maximumFractionDigits:0}).format(n)+" €";
+  const up=()=>{const o=+g("pc-o").value,v=+g("pc-v").value,p=+g("pc-p").value;g("pc-o-v").textContent=o;g("pc-v-v").textContent=v+" €";g("pc-p-v").textContent=p+" %";
+    const year=o*v*(p/100)*360;g("pc-year").textContent=f(year);const months=year>0?2999/(year/12):0;
+    g("pc-pay").textContent=months<=0?"–":months<1?"Das System hat sich in weniger als 1 Monat bezahlt gemacht.":`Das System hat sich nach ca. ${Math.ceil(months)} Monaten bezahlt gemacht.`};
+  ["pc-o","pc-v","pc-p"].forEach(i=>g(i)?.addEventListener("input",up));up();
+}
+
 /* ---------- Anmelden / Registrieren / Wartet ---------- */
 function brandTop(title,sub){return `<div class="logo-big"><svg width="64" height="64" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#0F2133"/><path d="M8 7h12l4 5.5-10 10.5L4 12.5z" fill="#3CC9C4"/><path d="M4 12.5h20M11 7l3 16 3-16M8 7l3 5.5M20 7l-3 5.5" stroke="#0F2133" stroke-width="1.1" fill="none"/></svg><h1>${title}</h1>${sub?`<p class="muted">${sub}</p>`:""}</div>`}
 function vLogin(){
@@ -805,10 +1087,12 @@ function renderIntro(){
 function closeIntro(){
   S.intro=null;renderIntro();
   try{localStorage.setItem("dts-intro-"+S.uid,"1")}catch(e){}
-  if(S.status==="ready"&&!S.owner&&S.members[S.uid]&&!S.members[S.uid].onboarded)fdb.doc("users/"+S.uid).update({onboarded:true}).catch(()=>{});
+  if(S.status==="ready"&&!S.owner&&!S.preview&&S.members[S.uid]&&!S.members[S.uid].onboarded)fdb.doc("users/"+S.uid).update({onboarded:true}).catch(()=>{});
   render();
 }
 
+function startPreview(id){if(!S.owner||!S.members[id])return;S.preview={uid:S.uid,myPriv:S.myPriv,back:id};S.uid=id;S.owner=false;S.myPriv=S.priv[id]||{};S.tab="home";S.view=null;closeSheet();render();scrollTo(0,0)}
+function endPreview(){if(!S.preview)return;const p=S.preview;S.uid=p.uid;S.owner=true;S.myPriv=p.myPriv;S.preview=null;S.tab="team";S.view={type:"worker",id:p.back};closeSheet();render();scrollTo(0,0)}
 function render(){
   renderChrome();const m=document.getElementById("main");
   const ae=document.activeElement,focusId=ae&&m.contains(ae)?ae.id:null,selStart=ae?.selectionStart;
@@ -823,6 +1107,7 @@ function render(){
   else if(v?.type==="project")m.innerHTML=vProject(v.id);
   else if(v?.type==="worker")m.innerHTML=vWorker(v.id);
   else m.innerHTML=({home:vHome,clients:vClients,projects:vProjects,appts:vAppts,team:vTeam,sales:vSales,check:vCheck,invite:vInvite,more:vMore,settings:vSettings}[S.tab]||vHome)();
+  if(S.preview){const nm=esc(String(S.members[S.uid]?.name||"").split(" ")[0]);m.insertAdjacentHTML("afterbegin",`<div class="preview-bar">👁 ${t("previewOn",{n:nm})}<button data-act="exitPreview">${t("previewExit")}</button></div>`)}
   if(focusId){const el=document.getElementById(focusId);if(el){el.focus();try{if(selStart!=null)el.setSelectionRange(selStart,selStart)}catch(e){}}}
 }
 
@@ -926,20 +1211,34 @@ function formAppt(a,clientId){
     return a.id?write(()=>fdb.doc("appointments/"+a.id).update(data),t("saved")):write(()=>fdb.collection("appointments").add({...data,createdAt:Date.now(),createdBy:S.uid}),t("saved"))},
   a.id&&mayEdit?{act:"delAppt",id:a.id}:null);
 }
-function formPayment(p){
+function formPayment(p,pid){
+  const old=pid?(p.payments||[]).find(x=>x.id===pid):null;
   const rem=Math.max((+p.price||0)-paidOf(p),0);
-  openSheet(t("addPayment")+" · "+esc(p.title),`
-   <div class="grid2"><label class="f">${t("amount")}<input id="f-amt" name="amount" type="number" step="0.01" min="0.01" required dir="ltr" value="${rem?rem.toFixed(2):""}"></label><label class="f">${t("date")}<input id="f-pdate" name="date" type="date" required value="${todayIso()}"></label></div>
-   <label class="f">${t("notes")}<input id="f-pnote" name="note"></label>`,
+  const fk=finderKey(p.finder);const pct=+p.finder?.pct||0;
+  openSheet((old?t("editPayment"):t("addPayment"))+" · "+esc(p.title),`
+   <div class="grid2"><label class="f">${t("amount")}<input id="f-amt" name="amount" type="number" step="0.01" min="0.01" required dir="ltr" value="${old?old.amount:rem?rem.toFixed(2):""}"></label><label class="f">${t("date")}<input id="f-pdate" name="date" type="date" required value="${old?esc(old.date):todayIso()}"></label></div>
+   <div class="card flat" style="background:var(--gold-soft);border:0;gap:8px">
+    <label class="f" style="color:#6B5320">💰 ${t("profit")}<input id="f-profit" name="profit" type="number" step="0.01" min="0" inputmode="decimal" dir="ltr" value="${old&&old.profit!=null?old.profit:""}" placeholder="${S.lang==="ar"?"مثلاً 1200":"z. B. 1200"}"></label>
+    <div class="tiny" style="color:#6B5320">${t("profitHint")}</div>
+    ${fk?`<div class="small" id="f-commprev" style="font-weight:600;color:#6B5320"></div>`:""}
+   </div>
+   <label class="f">${t("notes")}<input id="f-pnote" name="note" value="${esc(old?.note||"")}"></label>`,
   async d=>{if(!(+d.amount>0)){sheetMsg(t("amount")+" ?","bad");return false}
-    const ok=await write(()=>fdb.doc("projects/"+p.id).update({payments:[...(p.payments||[]),{id:uidShort(),amount:+d.amount,date:d.date,note:d.note.trim()}]}),t("saved"));
-    const c=clientOf(p.clientId);if(ok&&c&&stageOf(c)!=="won")fdb.doc("clients/"+c.id).update({stage:"won",followUp:""}).catch(()=>{});
+    const pr=String(d.profit||"").trim();
+    const entry={id:old?old.id:uidShort(),amount:+d.amount,date:d.date,note:d.note.trim()};
+    if(pr!=="")entry.profit=Math.max(0,+pr||0);
+    const list=old?(p.payments||[]).map(x=>x.id===old.id?entry:x):[...(p.payments||[]),entry];
+    const ok=await write(()=>fdb.doc("projects/"+p.id).update({payments:list}),t("saved"));
+    const c=clientOf(p.clientId);if(ok&&!old&&c&&stageOf(c)!=="won")fdb.doc("clients/"+c.id).update({stage:"won",followUp:""}).catch(()=>{});
     return ok});
+  const upd=()=>{const el=document.getElementById("f-commprev");if(!el)return;const a=+document.getElementById("f-amt").value||0;const g=document.getElementById("f-profit").value;const b=g!==""?+g||0:a;
+    el.textContent="👉 "+t("commPrev",{n:finderLabel(p.finder),p:pct,b:money(b),c:money(b*pct/100)})};
+  ["f-amt","f-profit"].forEach(i=>document.getElementById(i)?.addEventListener("input",upd));upd();
 }
-function formPayout(key,name,amt){
-  openSheet(t("payOut")+" · "+esc(name),`
+function formPayout(key,name,amt,type){
+  openSheet((type==="salary"?t("paySalary"):t("payOut"))+" · "+esc(name),`
    <div class="grid2"><label class="f">${t("amount")}<input id="f-oamt" name="amount" type="number" step="0.01" min="0.01" required dir="ltr" value="${+amt>0?amt:""}"></label><label class="f">${t("date")}<input id="f-odate" name="date" type="date" required value="${todayIso()}"></label></div>`,
-  d=>{if(!(+d.amount>0)){sheetMsg(t("amount")+" ?","bad");return false}return write(()=>fdb.collection("payouts").add({key,name,amount:+d.amount,date:d.date,createdAt:Date.now()}),t("saved"))});
+  d=>{if(!(+d.amount>0)){sheetMsg(t("amount")+" ?","bad");return false}return write(()=>fdb.collection("payouts").add({key,name,amount:+d.amount,date:d.date,createdAt:Date.now(),...(type==="salary"?{type:"salary"}:{})}),t("saved"))});
 }
 function formMe(){
   const me=S.members[S.uid]||S.me||{};const pv=S.myPriv||{};
@@ -958,28 +1257,32 @@ function formMe(){
 function recruiterSelect(cur,self){return `<label class="f">${t("recruitedBy")}<select id="f-wrec" name="recruitedBy"><option value="">${t("nobody")}</option>${Object.values(S.members).filter(m=>m.role!=="owner"&&m.id!==self&&m.status!=="pending").map(m=>opt(m.id,m.name,m.id===cur)).join("")}</select></label>`}
 function formEditMember(m){
   openSheet(t("editWorker"),`<label class="f">${t("wname")}<input id="f-ename" name="name" required value="${esc(m.name)}"></label>
-   <div class="grid2"><label class="f">${t("phone")}<input id="f-ephone" name="phone" type="tel" dir="ltr" value="${esc(m.phone)}"></label><label class="f">${t("defaultPct")}<input id="f-epct" name="pct" type="number" min="0" max="100" step="1" dir="ltr" value="${esc(m.pct??30)}"></label></div>
+   <label class="f">${t("phone")}<input id="f-ephone" name="phone" type="tel" dir="ltr" value="${esc(m.phone)}"></label>
+   ${contractFields(m)}
    ${recruiterSelect(m.recruitedBy||"",m.id)}
    <label class="f">${t("workerNotes")}<textarea id="f-enotes" name="notes">${esc(S.notes[m.id]||"")}</textarea></label>
    <div class="small muted">${t("email")}: <span class="num">${esc(m.email||"")}</span></div>
    <div class="row"><button class="btn sm" type="button" data-act="sendReset" data-id="${m.id}">${t("sendReset")}</button><button class="btn sm ${m.active===false?"":"danger"}" type="button" data-act="toggleActive" data-id="${m.id}">${m.active===false?t("activate"):t("deactivate")}</button></div>`,
-  async d=>(await write(()=>fdb.doc("users/"+m.id).update({name:d.name.trim(),phone:d.phone.trim(),pct:+d.pct||0,recruitedBy:d.recruitedBy||""})))&&write(()=>fdb.doc("staffNotes/"+m.id).set({text:d.notes.trim()}),t("saved")));
+  async d=>(await write(()=>fdb.doc("users/"+m.id).update({name:d.name.trim(),phone:d.phone.trim(),...readContract(d),recruitedBy:d.recruitedBy||""})))&&write(()=>fdb.doc("staffNotes/"+m.id).set({text:d.notes.trim()}),t("saved")));
+  bindContract();
 }
 function formMember(){
   openSheet(t("addMember"),`<label class="f">${t("wname")}<input id="f-wname" name="name" required></label>
    <label class="f">${t("email")}<input id="f-wemail" name="email" type="email" dir="ltr" required autocomplete="off"></label>
    <div class="grid2"><label class="f">${t("password")}<input id="f-wpw" name="password" type="text" dir="ltr" minlength="6" required autocomplete="off"></label><label class="f">${t("phone")}<input id="f-wphone" name="phone" type="tel" dir="ltr"></label></div>
-   <div class="grid2"><label class="f">${t("defaultPct")}<input id="f-wpct" name="pct" type="number" min="0" max="100" step="1" dir="ltr" value="30"></label>${recruiterSelect("")}</div>`,
+   ${contractFields(null)}
+   ${recruiterSelect("")}`,
   async d=>{
     if(!d.name.trim()||!d.email.trim()){sheetMsg(t("badEmail"),"bad");return false}
     if(String(d.password).length<6){sheetMsg(t("weakPw"),"bad");return false}
     const sec=firebase.apps.find(a=>a.name==="sec")||firebase.initializeApp(firebaseConfig,"sec");
     try{
       const cred=await sec.auth().createUserWithEmailAndPassword(d.email.trim(),d.password);
-      await fdb.doc("users/"+cred.user.uid).set({name:d.name.trim(),email:d.email.trim().toLowerCase(),phone:d.phone.trim(),role:"member",active:true,status:"active",pct:+d.pct||0,recruitedBy:d.recruitedBy||"",joinedAt:Date.now()});
+      await fdb.doc("users/"+cred.user.uid).set({name:d.name.trim(),email:d.email.trim().toLowerCase(),phone:d.phone.trim(),role:"member",active:true,status:"active",...readContract(d),recruitedBy:d.recruitedBy||"",joinedAt:Date.now()});
       await sec.auth().signOut();toast(t("memberCreated"));return true;
     }catch(e){console.error(e);const c=e?.code||"";sheetMsg(c.includes("email-already")?t("emailUsed"):c.includes("weak-password")?t("weakPw"):c.includes("invalid-email")?t("badEmail"):t("err"),"bad");return false}
   });
+  bindContract();
 }
 function chooseAdd(){
   openPlainSheet(t("chooseAdd"),`<div class="tiles" style="grid-template-columns:1fr">
@@ -1020,7 +1323,17 @@ document.addEventListener("click",async e=>{
    case"editAppt":formAppt(S.appts.find(x=>x.id===id));break;
    case"editMe":formMe();break;
    case"addPayment":formPayment(proj(id));break;
+   case"editPayment":formPayment(proj(id),b.dataset.pid);break;
    case"payout":formPayout(b.dataset.key,b.dataset.name,b.dataset.amt);break;
+   case"paySalary":{const m=S.members[id];formPayout("m:"+id,m?.name||"",b.dataset.amt,"salary");break}
+   case"viewAs":startPreview(id);break;
+   case"exitPreview":endPreview();break;
+   case"pres":openPres(0);break;
+   case"presNext":presGo(1);break;
+   case"presPrev":presGo(-1);break;
+   case"presTip":S.presTip=!S.presTip;renderPres();break;
+   case"presClose":closePres();break;
+   case"presJump":openPres(+b.dataset.v);break;
    case"closeSheet":closeSheet();break;
    case"addMember":formMember();break;
    case"editWorker":formEditMember(S.members[id]);break;
@@ -1036,7 +1349,7 @@ document.addEventListener("click",async e=>{
    case"toggleActive":{const m=S.members[id];if(await write(()=>fdb.doc("users/"+id).update({active:m.active===false,status:m.active===false?"active":"stopped"}),t("saved")))closeSheet();break}
    case"approve":{const m=S.members[id];write(()=>fdb.doc("users/"+id).update({active:true,status:"active",pct:m?.pct??30}),t("approved"));break}
    case"rejectM":if(confirmTwice(b))write(()=>fdb.doc("users/"+id).update({active:false,status:"rejected"}),t("saved"));break;
-   case"logout":S.intro=null;renderIntro();auth.signOut();break;
+   case"logout":if(S.preview){endPreview();break}S.intro=null;renderIntro();auth.signOut();break;
    case"reset":{const em=document.getElementById("l-email")?.value.trim();if(!em){toast(t("needEmail"));document.getElementById("l-email")?.focus();break}try{await auth.sendPasswordResetEmail(em)}catch(err){}toast(t("resetSent"));break}
    case"setStage":{const c=clientOf(id);const v=b.dataset.v;if(!c||stageOf(c)===v)break;
      const upd={stage:v,log:[...(c.log||[]),{id:uidShort(),at:Date.now(),by:S.uid,type:"stage",stage:v}]};if(["won","lost"].includes(v))upd.followUp="";
@@ -1053,7 +1366,7 @@ document.addEventListener("click",async e=>{
   }
 });
 sheetWrap.addEventListener("click",e=>{if(e.target===sheetWrap)closeSheet()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!sheetWrap.hidden)closeSheet();else if(S.intro!=null)closeIntro()}});
+document.addEventListener("keydown",e=>{if(S.pres!=null){if(e.key==="ArrowRight")presGo(1);else if(e.key==="ArrowLeft")presGo(-1);else if(e.key==="Escape")closePres();return}if(e.key==="Escape"){if(!sheetWrap.hidden)closeSheet();else if(S.intro!=null)closeIntro()}});
 document.addEventListener("change",e=>{
   const b=e.target;if(b.dataset.act!=="toggleTask")return;const p=proj(b.dataset.id);
   write(()=>fdb.doc("projects/"+p.id).update({tasks:(p.tasks||[]).map(x=>x.id===b.dataset.tid?{...x,done:b.checked}:x)}));
@@ -1132,7 +1445,7 @@ function startData(){
 }
 let introAuto=false;
 function maybeIntro(){
-  if(introAuto||S.owner||S.intro!=null)return;
+  if(introAuto||S.owner||S.preview||S.intro!=null)return;
   const me=S.members[S.uid];if(!me)return;introAuto=true;
   if(!me.onboarded&&!introSeenLocal())openIntro();
 }
@@ -1140,7 +1453,7 @@ window.addEventListener("hashchange",()=>{if(S.status==="login"&&readHash()){S.s
 readHash();
 render();
 auth.onAuthStateChanged(u=>{
-  stopAll();closeSheet();introAuto=false;
+  stopAll();closeSheet();introAuto=false;S.preview=null;
   Object.assign(S,{members:{},clients:[],projects:[],appts:[],payouts:[],notes:{},priv:{},myPriv:{},loaded:{},view:null,tab:"home",me:null,q:"",cq:""});
   if(!u){S.uid=null;S.owner=false;S.status=readHash()?"signup":"login";render();return}
   S.uid=u.uid;S.email=(u.email||"").toLowerCase();S.owner=S.email===ADMIN_EMAIL;S.status="loading";render();

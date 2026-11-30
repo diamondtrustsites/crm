@@ -11,11 +11,25 @@ service cloud.firestore {
     function isTeam() { return isAdmin() || isMember(); }
 
     match /users/{uid} {
-      allow read: if isTeam();
-      allow create, delete: if isAdmin();
+      allow read: if isTeam() || (signedIn() && request.auth.uid == uid);
+      // Selbst-Registrierung: nur als "pending", ohne Rechte
+      allow create: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+            && request.resource.data.role == 'member'
+            && request.resource.data.active == false
+            && request.resource.data.status == 'pending'
+            && !request.resource.data.keys().hasAny(['pct', 'contract']));
+      allow delete: if isAdmin();
       allow update: if isAdmin()
         || (isMember() && request.auth.uid == uid
-            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'active', 'email', 'pct', 'recruitedBy']));
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'active', 'status', 'email', 'pct', 'recruitedBy', 'contract']));
+    }
+    match /private/{uid} {
+      allow read, write: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+    match /settings/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
     }
     match /staffNotes/{uid} {
       allow read, write: if isAdmin();
@@ -25,7 +39,10 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
     match /clients/{id} { allow read, write: if isTeam(); }
-    match /projects/{id} { allow read, write: if isTeam(); }
+    match /projects/{id} {
+      allow read: if isTeam();
+      allow write: if isAdmin();
+    }
     match /appointments/{id} { allow read, write: if isTeam(); }
   }
 }
